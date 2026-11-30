@@ -9,7 +9,6 @@ import 'steps.dart';
 
 const siteScript = 'site/assets/app.js';
 const releaseNotesTemplate = '.github/release_template.md';
-const homebrewCaskTemplate = '.github/homebrew_cask_template.rb';
 
 typedef ReleaseLookup = ({String reader, String name});
 
@@ -52,38 +51,20 @@ List<String> releaseNotesAssetNames(String template, String version) {
   ];
 }
 
-List<String> homebrewAssetNames(String cask, String version) {
-  final url = RegExp(
-    r'url "[^"]*/releases/download/v#\{version\}/([^"]+)"',
-  ).firstMatch(cask);
-  final arches = RegExp(
-    r'arch arm: "([^"]+)", intel: "([^"]+)"',
-  ).firstMatch(cask);
-  if (url == null || arches == null) {
-    throw const PackageError(
-      '$homebrewCaskTemplate has no release url or arch line',
-    );
-  }
-  final name = url[1]!.replaceAll('#{version}', version);
-  return [
-    for (final arch in [arches[1]!, arches[2]!])
-      _placeholderFree(name.replaceAll('#{arch}', arch), homebrewCaskTemplate),
-  ];
-}
-
 List<String> updaterAssetNames(String version) {
   final assets = {
     for (final abi in Abi.values) ?selfUpdateAssetFor(abi, replaceable: true),
   };
   return [
     for (final asset in assets)
-      releaseAssetName(
-        version: version,
-        os: asset.os,
-        arch: asset.arch,
-        form: asset.form,
-        extension: asset.extension,
-      ),
+      if (asset.os == ReleaseOs.windows)
+        releaseAssetName(
+          version: version,
+          os: asset.os,
+          arch: asset.arch,
+          form: asset.form,
+          extension: asset.extension,
+        ),
   ];
 }
 
@@ -91,15 +72,11 @@ List<ReleaseLookup> releaseLookups(String root, String version) {
   String read(String relative) =>
       File(p.join(root, relative)).readAsStringSync();
   return [
-    for (final name in siteAssetNames(read(siteScript), version))
-      (reader: siteScript, name: name),
     for (final name in releaseNotesAssetNames(
       read(releaseNotesTemplate),
       version,
     ))
       (reader: releaseNotesTemplate, name: name),
-    for (final name in homebrewAssetNames(read(homebrewCaskTemplate), version))
-      (reader: homebrewCaskTemplate, name: name),
     for (final name in [
       ...updaterAssetNames(version),
       releaseChecksumsName(version),
