@@ -36,13 +36,13 @@ void main() {
       if (item.modes.contains(mode)) item.label,
   ];
 
-  test('the desktop sidebar keeps connections right after proxies', () {
+  test('the desktop sidebar puts profiles before requests', () {
     for (final capturing in [false, true]) {
       expect(labelsFor(NavigationItemMode.desktop, capturing: capturing), [
         PageLabel.dashboard,
         PageLabel.proxies,
-        PageLabel.requests,
         PageLabel.profiles,
+        PageLabel.requests,
         PageLabel.tools,
       ]);
     }
@@ -74,8 +74,8 @@ void main() {
     expect(labelsFor(NavigationItemMode.mobile, capturing: true), [
       PageLabel.dashboard,
       PageLabel.proxies,
-      PageLabel.requests,
       PageLabel.profiles,
+      PageLabel.requests,
       PageLabel.tools,
     ]);
     expect(

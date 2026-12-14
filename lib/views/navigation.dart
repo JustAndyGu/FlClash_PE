@@ -28,17 +28,17 @@ class Navigation implements NavigationPort {
             : [],
       ),
       NavigationItem(
+        glyph: AppGlyphs.profiles,
+        label: PageLabel.profiles,
+        builder: (_) => const ProfilesView(),
+      ),
+      NavigationItem(
         glyph: AppGlyphs.requests,
         label: PageLabel.requests,
         builder: (_) => const RequestsView(),
         modes: capturing
             ? [NavigationItemMode.desktop, NavigationItemMode.mobile]
             : [NavigationItemMode.desktop, NavigationItemMode.moreFull],
-      ),
-      NavigationItem(
-        glyph: AppGlyphs.profiles,
-        label: PageLabel.profiles,
-        builder: (_) => const ProfilesView(),
       ),
       NavigationItem(
         glyph: AppGlyphs.resources,
