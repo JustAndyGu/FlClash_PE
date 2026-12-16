@@ -8,7 +8,6 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -151,8 +150,8 @@ class _RequestsViewState extends ConsumerState<RequestsView> {
             },
             child: FadeRotationScaleBox(
               child: autoScrollToEnd
-                  ? const Icon(Symbols.pause, key: ValueKey(true))
-                  : const Icon(Symbols.play_arrow, key: ValueKey(false)),
+                  ? const Icon(Icons.pause, key: ValueKey(true))
+                  : const Icon(Icons.play_arrow, key: ValueKey(false)),
             ),
           );
         },

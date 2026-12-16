@@ -8,7 +8,6 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/pages/home.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/widgets/pop_scope.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,7 +25,7 @@ void main() {
         addTearDown(tester.view.resetPhysicalSize);
         await tester.pumpWidget(_buildHome(Size(initialWidth, 800)));
         await tester.pumpAndSettle();
-        await tester.tap(find.byIcon(Symbols.construction));
+        await tester.tap(find.byIcon(Icons.construction));
         await tester.pumpAndSettle();
 
         final context = tester.element(find.text('page-tools'));
@@ -299,7 +298,7 @@ void main() {
     final bar = find.byType(NavigationBar);
     final barElement = tester.element(bar);
     final barRect = tester.getRect(bar);
-    await tester.tap(find.byIcon(Symbols.construction));
+    await tester.tap(find.byIcon(Icons.construction));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(bar, findsOneWidget);
@@ -353,73 +352,71 @@ void main() {
   });
 
   testWidgets(
-    'mobile navigation animates icon fill between selected and unselected states',
+    'mobile navigation animates icon color between selected and unselected states',
     (tester) async {
       await tester.pumpWidget(_buildMobileHome());
 
       final bar = find.byType(NavigationBar);
-      final initialHome = _resolveIconTheme(tester, bar, Symbols.home);
-      final initialFolder = _resolveIconTheme(tester, bar, Symbols.folder);
-      expect(initialHome.fill, 1.0);
-      expect(initialHome.opticalSize, 24);
-      expect(initialFolder.fill, 0.0);
-      expect(initialFolder.opticalSize, 24);
+      final colorScheme = Theme.of(tester.element(bar)).colorScheme;
+      final initialHome = _resolveIconTheme(tester, bar, Icons.home);
+      final initialFolder = _resolveIconTheme(tester, bar, Icons.folder);
+      expect(initialHome.color, colorScheme.onSecondaryContainer);
+      expect(initialFolder.color, colorScheme.onSurfaceVariant);
 
       await tester.tap(
-        find.descendant(of: bar, matching: find.byIcon(Symbols.folder)),
+        find.descendant(of: bar, matching: find.byIcon(Icons.folder)),
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      final midHome = _resolveIconTheme(tester, bar, Symbols.home);
-      final midFolder = _resolveIconTheme(tester, bar, Symbols.folder);
-      expect(midHome.fill, inExclusiveRange(0.0, 1.0));
-      expect(midFolder.fill, inExclusiveRange(0.0, 1.0));
+      final midHome = _resolveIconTheme(tester, bar, Icons.home);
+      final midFolder = _resolveIconTheme(tester, bar, Icons.folder);
+      expect(midHome.color, isNot(initialHome.color));
+      expect(midFolder.color, isNot(initialFolder.color));
 
       await tester.pumpAndSettle();
 
-      final settledHome = _resolveIconTheme(tester, bar, Symbols.home);
-      final settledFolder = _resolveIconTheme(tester, bar, Symbols.folder);
-      expect(settledHome.fill, 0.0);
-      expect(settledFolder.fill, 1.0);
+      final settledHome = _resolveIconTheme(tester, bar, Icons.home);
+      final settledFolder = _resolveIconTheme(tester, bar, Icons.folder);
+      expect(settledHome.color, colorScheme.onSurfaceVariant);
+      expect(settledFolder.color, colorScheme.onSecondaryContainer);
     },
   );
 
   testWidgets(
-    'desktop navigation rail animates icon fill between selected and unselected states',
+    'desktop navigation rail animates icon color between selected and unselected states',
     (tester) async {
       await tester.pumpWidget(_buildHome(const Size(1000, 800)));
 
       final rail = find.byType(NavigationRail);
-      final initialHome = _resolveIconTheme(tester, rail, Symbols.home);
-      final initialFolder = _resolveIconTheme(tester, rail, Symbols.folder);
-      expect(initialHome.fill, 1.0);
-      expect(initialHome.opticalSize, 24);
-      expect(initialFolder.fill, 0.0);
-      expect(initialFolder.opticalSize, 24);
+      final colorScheme = Theme.of(tester.element(rail)).colorScheme;
+      final initialHome = _resolveIconTheme(tester, rail, Icons.home);
+      final initialFolder = _resolveIconTheme(tester, rail, Icons.folder);
+      expect(initialHome.color, colorScheme.onSecondaryContainer);
+      expect(initialFolder.color, colorScheme.onSurfaceVariant);
 
       await tester.tap(
-        find.descendant(of: rail, matching: find.byIcon(Symbols.folder)),
+        find.descendant(of: rail, matching: find.byIcon(Icons.folder)),
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      final midHome = _resolveIconTheme(tester, rail, Symbols.home);
-      final midFolder = _resolveIconTheme(tester, rail, Symbols.folder);
-      expect(midHome.fill, inExclusiveRange(0.0, 1.0));
-      expect(midFolder.fill, inExclusiveRange(0.0, 1.0));
+      final midHome = _resolveIconTheme(tester, rail, Icons.home);
+      final midFolder = _resolveIconTheme(tester, rail, Icons.folder);
+      expect(midHome.color, isNot(initialHome.color));
+      expect(midFolder.color, isNot(initialFolder.color));
 
       await tester.pumpAndSettle();
 
-      final settledHome = _resolveIconTheme(tester, rail, Symbols.home);
-      final settledFolder = _resolveIconTheme(tester, rail, Symbols.folder);
-      expect(settledHome.fill, 0.0);
-      expect(settledFolder.fill, 1.0);
+      final settledHome = _resolveIconTheme(tester, rail, Icons.home);
+      final settledFolder = _resolveIconTheme(tester, rail, Icons.folder);
+      expect(settledHome.color, colorScheme.onSurfaceVariant);
+      expect(settledFolder.color, colorScheme.onSecondaryContainer);
     },
   );
 
   testWidgets(
-    'navigation icon fill switches immediately when animations are disabled',
+    'navigation icon color switches immediately when animations are disabled',
     (tester) async {
       tester.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(disableAnimations: true);
@@ -430,15 +427,16 @@ void main() {
       await tester.pumpWidget(_buildMobileHome());
 
       final bar = find.byType(NavigationBar);
+      final colorScheme = Theme.of(tester.element(bar)).colorScheme;
       await tester.tap(
-        find.descendant(of: bar, matching: find.byIcon(Symbols.folder)),
+        find.descendant(of: bar, matching: find.byIcon(Icons.folder)),
       );
       await tester.pump();
 
-      final home = _resolveIconTheme(tester, bar, Symbols.home);
-      final folder = _resolveIconTheme(tester, bar, Symbols.folder);
-      expect(home.fill, 0.0);
-      expect(folder.fill, 1.0);
+      final home = _resolveIconTheme(tester, bar, Icons.home);
+      final folder = _resolveIconTheme(tester, bar, Icons.folder);
+      expect(home.color, colorScheme.onSurfaceVariant);
+      expect(folder.color, colorScheme.onSecondaryContainer);
     },
   );
 
@@ -533,7 +531,7 @@ Widget _buildHome(Size viewSize) {
     _navigationItem(PageLabel.dashboard),
     _navigationItem(PageLabel.profiles),
     NavigationItem(
-      icon: const Icon(Symbols.ballot),
+      icon: const Icon(Icons.ballot),
       label: PageLabel.connections,
       modes: const [NavigationItemMode.desktop],
       builder: (_) => const Text('page-connections'),
@@ -572,10 +570,10 @@ Widget _buildHome(Size viewSize) {
 NavigationItem _navigationItem(PageLabel label) {
   return NavigationItem(
     icon: Icon(switch (label) {
-      PageLabel.dashboard => Symbols.home,
-      PageLabel.profiles => Symbols.folder,
-      PageLabel.tools => Symbols.construction,
-      _ => Symbols.circle,
+      PageLabel.dashboard => Icons.home,
+      PageLabel.profiles => Icons.folder,
+      PageLabel.tools => Icons.construction,
+      _ => Icons.circle,
     }),
     label: label,
     builder: (_) => Center(child: Text('page-${label.name}')),

@@ -89,8 +89,7 @@ class ConnectedButtonGroup<T> extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 8,
           children: [
-            if (item.icon != null)
-              Icon(item.icon, size: 20, fill: isSelected ? 1 : 0),
+            if (item.icon != null) Icon(item.icon, size: 20),
             Flexible(
               child: Text(
                 item.label,

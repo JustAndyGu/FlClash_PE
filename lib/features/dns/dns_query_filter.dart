@@ -2,7 +2,6 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/filter_bar.dart';
 import 'package:fl_clash/models/models.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum DnsQueryFilterType { type, initiator, upstream, rcode, cache }
@@ -28,11 +27,11 @@ extension DnsQueryFilterTypeExt on DnsQueryFilterType {
 
   IconData get icon {
     return switch (this) {
-      DnsQueryFilterType.type => Symbols.dns,
-      DnsQueryFilterType.initiator => Symbols.apps,
-      DnsQueryFilterType.upstream => Symbols.cloud,
-      DnsQueryFilterType.rcode => Symbols.tag,
-      DnsQueryFilterType.cache => Symbols.cached,
+      DnsQueryFilterType.type => Icons.dns,
+      DnsQueryFilterType.initiator => Icons.apps,
+      DnsQueryFilterType.upstream => Icons.cloud,
+      DnsQueryFilterType.rcode => Icons.tag,
+      DnsQueryFilterType.cache => Icons.cached,
     };
   }
 }

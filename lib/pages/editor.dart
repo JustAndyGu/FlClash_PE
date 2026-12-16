@@ -7,7 +7,6 @@ import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
@@ -304,43 +303,43 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                   ? IconButton.filledTonal(
                       tooltip: appLocalizations.search,
                       onPressed: _toggleSearch,
-                      icon: const Icon(Symbols.search),
+                      icon: const Icon(Icons.search),
                     )
                   : IconButton(
                       tooltip: appLocalizations.search,
                       onPressed: isReady ? _toggleSearch : null,
-                      icon: const Icon(Symbols.search),
+                      icon: const Icon(Icons.search),
                     ),
               if (widget.onSave != null)
                 IconButton(
                   tooltip: appLocalizations.save,
                   onPressed: _barState.isDirty && !_saving ? _handleSave : null,
-                  icon: const Icon(Symbols.check),
+                  icon: const Icon(Icons.check),
                 ),
               CommonPopupBox(
                 targetBuilder: (open) => IconButton(
                   tooltip: appLocalizations.more,
                   onPressed: () => open(),
-                  icon: const Icon(Symbols.more_vert),
+                  icon: const Icon(Icons.more_vert),
                 ),
                 popupBuilder: (_) => CommonPopupMenu(
                   items: [
                     CommonPopupMenuItem(
-                      icon: Symbols.undo,
+                      icon: Icons.undo,
                       label: appLocalizations.undo,
                       onPressed: _barState.canUndo
                           ? _undoController.undo
                           : null,
                     ),
                     CommonPopupMenuItem(
-                      icon: Symbols.redo,
+                      icon: Icons.redo,
                       label: appLocalizations.redo,
                       onPressed: _barState.canRedo
                           ? _undoController.redo
                           : null,
                     ),
                     CommonPopupMenuItem(
-                      icon: Symbols.format_size,
+                      icon: Icons.format_size,
                       label: appLocalizations.fontSize,
                       subItems: [
                         for (final size in EditorFontSize.values)
@@ -357,7 +356,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                       ],
                     ),
                     CommonPopupMenuItem(
-                      icon: Symbols.format_line_spacing,
+                      icon: Icons.format_line_spacing,
                       label: appLocalizations.lineHeight,
                       subItems: [
                         for (final spacing in EditorLineHeight.values)
@@ -374,7 +373,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                       ],
                     ),
                     CommonPopupMenuItem(
-                      icon: Symbols.wrap_text,
+                      icon: Icons.wrap_text,
                       label: appLocalizations.lineWrap,
                       checked: lineWrap,
                       onPressed: () => ref
@@ -809,25 +808,25 @@ class _CodeEditorState extends ConsumerState<_CodeEditor> {
     final items = [
       if (request.hasSelection && !request.readOnly)
         CommonPopupMenuItem(
-          icon: Symbols.content_cut,
+          icon: Icons.content_cut,
           label: appLocalizations.cut,
           onPressed: request.cut,
         ),
       if (request.hasSelection)
         CommonPopupMenuItem(
-          icon: Symbols.content_copy,
+          icon: Icons.content_copy,
           label: appLocalizations.copy,
           onPressed: request.copy,
         ),
       if (!request.readOnly)
         CommonPopupMenuItem(
-          icon: Symbols.content_paste,
+          icon: Icons.content_paste,
           label: appLocalizations.paste,
           onPressed: request.paste,
         ),
       if (!request.isAllSelected)
         CommonPopupMenuItem(
-          icon: Symbols.select_all,
+          icon: Icons.select_all,
           label: appLocalizations.selectAll,
           onPressed: request.selectAll,
         ),
@@ -1118,18 +1117,18 @@ class FindPanel extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 _buildIconButton(
                   onPressed: hasMatches ? controller.previous : null,
-                  icon: const Icon(Symbols.arrow_upward),
+                  icon: const Icon(Icons.arrow_upward),
                   tooltip: context.appLocalizations.previousMatch,
                 ),
                 _buildIconButton(
                   onPressed: hasMatches ? controller.next : null,
-                  icon: const Icon(Symbols.arrow_downward),
+                  icon: const Icon(Icons.arrow_downward),
                   tooltip: context.appLocalizations.nextMatch,
                 ),
                 if (!readOnly)
                   _buildIconButton(
                     onPressed: controller.toggleReplaceMode,
-                    icon: const Icon(Symbols.find_replace),
+                    icon: const Icon(Icons.find_replace),
                     tooltip: context.appLocalizations.replace,
                     isSelected: _showReplace,
                   ),
@@ -1185,12 +1184,12 @@ class FindPanel extends StatelessWidget implements PreferredSizeWidget {
       ),
       actions: [
         _buildIconButton(
-          icon: const Icon(Symbols.match_case),
+          icon: const Icon(Icons.text_format),
           isSelected: controller.caseSensitive,
           onPressed: controller.toggleCaseSensitive,
         ),
         _buildIconButton(
-          icon: const Icon(Symbols.regular_expression),
+          icon: const Icon(Icons.code),
           isSelected: controller.isRegex,
           onPressed: controller.toggleRegex,
         ),
@@ -1215,12 +1214,12 @@ class FindPanel extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         _buildIconButton(
           onPressed: hasMatches ? controller.replace : null,
-          icon: const Icon(Symbols.check, size: 16),
+          icon: const Icon(Icons.check, size: 16),
           tooltip: context.appLocalizations.replace,
         ),
         _buildIconButton(
           onPressed: hasMatches ? controller.replaceAll : null,
-          icon: const Icon(Symbols.done_all, size: 16),
+          icon: const Icon(Icons.done_all, size: 16),
           tooltip: context.appLocalizations.replaceAll,
         ),
       ],
@@ -1293,7 +1292,7 @@ class FindPanel extends StatelessWidget implements PreferredSizeWidget {
       return IconButton.filledTonal(
         tooltip: tooltip,
         onPressed: onPressed,
-        icon: IconTheme.merge(data: const IconThemeData(fill: 1), child: icon),
+        icon: icon,
       );
     }
     return IconButton(tooltip: tooltip, onPressed: onPressed, icon: icon);

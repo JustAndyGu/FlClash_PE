@@ -314,7 +314,7 @@ class _ListInputPageState extends ConsumerState<ListInputPage>
               child: IconButton.filledTonal(
                 tooltip: context.appLocalizations.delete,
                 onPressed: _handleDelete,
-                icon: const Icon(Symbols.delete),
+                icon: const Icon(Icons.delete),
               ),
             ),
             const SizedBox(width: 2),
@@ -323,7 +323,7 @@ class _ListInputPageState extends ConsumerState<ListInputPage>
               child: IconButton.filledTonal(
                 tooltip: context.appLocalizations.reset,
                 onPressed: _handleReset,
-                icon: const Icon(Symbols.replay),
+                icon: const Icon(Icons.replay),
               ),
             ),
             const SizedBox(width: 2),
@@ -650,7 +650,7 @@ class _MapInputPageState extends ConsumerState<MapInputPage>
               child: IconButton.filledTonal(
                 tooltip: context.appLocalizations.delete,
                 onPressed: _handleDelete,
-                icon: const Icon(Symbols.delete),
+                icon: const Icon(Icons.delete),
               ),
             ),
             const SizedBox(width: 2),
@@ -662,7 +662,7 @@ class _MapInputPageState extends ConsumerState<MapInputPage>
               child: IconButton.filledTonal(
                 tooltip: context.appLocalizations.reset,
                 onPressed: _handleReset,
-                icon: const Icon(Symbols.replay),
+                icon: const Icon(Icons.replay),
               ),
             ),
             const SizedBox(width: 2),

@@ -4,7 +4,6 @@ import 'package:fl_clash/features/overwrite/overwrite.dart';
 import 'package:fl_clash/models/models.dart' hide FileInfo;
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -250,7 +249,7 @@ class _IncludeAllCard extends StatelessWidget {
                 },
                 icon: Icon(
                   size: 16.ap,
-                  Symbols.info,
+                  Icons.info,
                   color: context.colorScheme.onSurfaceVariant,
                 ),
               ),

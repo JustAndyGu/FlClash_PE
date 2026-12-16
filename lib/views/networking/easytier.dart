@@ -1,7 +1,6 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 List<Widget> buildEasyTierChildren({
@@ -50,7 +49,7 @@ List<Widget> buildEasyTierChildren({
         ?statusErrorItem,
         ?activationItem,
         DecorationListItem(
-          leading: const Icon(Symbols.hub),
+          leading: const Icon(Icons.hub),
           title: Text(networkTitle),
           onPressed: networkItems.isEmpty
               ? null
@@ -233,10 +232,10 @@ class _EasyTierNodeItem extends StatelessWidget {
     return DecorationListItem(
       leading: Icon(
         local
-            ? Symbols.devices
+            ? Icons.devices
             : node.isPublicServer
-            ? Symbols.public
-            : Symbols.device_hub,
+            ? Icons.public
+            : Icons.device_hub,
       ),
       title: Text(title),
       subtitle: subtitle.isEmpty ? null : Text(subtitle),

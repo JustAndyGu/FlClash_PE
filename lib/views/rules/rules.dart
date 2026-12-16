@@ -8,7 +8,6 @@ import 'package:fl_clash/views/config/rules.dart';
 import 'package:fl_clash/views/profiles/overwrite/overwrite.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
@@ -259,7 +258,7 @@ class _RulesViewState extends ConsumerState<RulesView>
                   child: RuleQueryDialog(onQuery: _core.queryRule),
                 )
               : null,
-          icon: const Icon(Symbols.send),
+          icon: const Icon(Icons.send),
         ),
       ],
       isLoading: busy && _rules == null,
@@ -293,7 +292,7 @@ class _RulesViewState extends ConsumerState<RulesView>
                     spacing: 12,
                     children: [
                       Icon(
-                        Symbols.error,
+                        Icons.error,
                         color: context.colorScheme.onErrorContainer,
                       ),
                       Expanded(
@@ -481,7 +480,7 @@ class _RuleItem extends ConsumerWidget {
                       dimension: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Icon(Symbols.sync),
+                  : const Icon(Icons.sync),
             ),
           Semantics(
             label: '${l10n.ruleEnabled}: $payload',

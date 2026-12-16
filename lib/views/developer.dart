@@ -9,7 +9,6 @@ import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DeveloperView extends ConsumerStatefulWidget {
@@ -45,7 +44,7 @@ class _DeveloperViewState extends ConsumerState<DeveloperView> {
     final errorColor = context.colorScheme.error;
     return [
       ListItem(
-        leading: const Icon(Symbols.notifications),
+        leading: const Icon(Icons.notifications),
         title: Text(appLocalizations.messageTest),
         onTap: () {
           for (final level in MessageLevel.values) {
@@ -57,7 +56,7 @@ class _DeveloperViewState extends ConsumerState<DeveloperView> {
         },
       ),
       ListItem(
-        leading: const Icon(Symbols.bug_report),
+        leading: const Icon(Icons.bug_report),
         title: Text(appLocalizations.logsTest),
         onTap: () {
           for (int i = 0; i < 1000; i++) {
@@ -73,7 +72,7 @@ class _DeveloperViewState extends ConsumerState<DeveloperView> {
       ),
       if (globalState.canCrashCore)
         ListItem(
-          leading: Icon(Symbols.warning, color: errorColor),
+          leading: Icon(Icons.warning, color: errorColor),
           title: Text(
             appLocalizations.crashTest,
             style: TextStyle(color: errorColor),
@@ -91,7 +90,7 @@ class _DeveloperViewState extends ConsumerState<DeveloperView> {
           },
         ),
       ListItem(
-        leading: Icon(Symbols.delete_forever, color: errorColor),
+        leading: Icon(Icons.delete_forever, color: errorColor),
         title: Text(
           appLocalizations.clearData,
           style: TextStyle(color: errorColor),
@@ -109,7 +108,7 @@ class _DeveloperViewState extends ConsumerState<DeveloperView> {
         },
       ),
       ListItem(
-        leading: const Icon(Symbols.cleaning_services),
+        leading: const Icon(Icons.cleaning_services),
         title: Text(appLocalizations.pruneCache),
         onTap: () => _runLoading(
           () => ref.read(storeActionProvider.notifier).shakingStore(),
@@ -134,7 +133,7 @@ class _DeveloperViewState extends ConsumerState<DeveloperView> {
             isFirst: true,
             items: [
               ListItem.toggle(
-                leading: const Icon(Symbols.developer_mode),
+                leading: const Icon(Icons.developer_mode),
                 title: Text(appLocalizations.developerMode),
                 value: enable,
                 onChanged: (value) {

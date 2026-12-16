@@ -10,7 +10,6 @@ import 'package:fl_clash/widgets/list.dart';
 import 'package:fl_clash/widgets/scaffold.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AboutView extends ConsumerWidget {
@@ -39,7 +38,7 @@ class AboutView extends ConsumerWidget {
       leading: _LinkBadge(icon: icon),
       title: Text(title),
       subtitle: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: const Icon(Symbols.launch),
+      trailing: const Icon(Icons.launch),
       onTap: () {
         dialogs.openUrl(url);
       },
@@ -91,13 +90,13 @@ class AboutView extends ConsumerWidget {
             title: appLocalizations.more,
             items: [
               _buildLinkItem(
-                icon: Symbols.code,
+                icon: Icons.code,
                 title: appLocalizations.project,
                 url: 'https://github.com/$repository',
                 label: 'Github: $repository',
               ),
               _buildLinkItem(
-                icon: Symbols.memory,
+                icon: Icons.memory,
                 title: appLocalizations.core,
                 url: 'https://github.com/chenx-dust/mihomo/tree/FlClash',
                 label: 'Github: chenx-dust/mihomo',

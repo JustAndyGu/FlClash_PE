@@ -7,7 +7,6 @@ import 'package:fl_clash/state.dart';
 import 'package:fl_clash/views/connection/connections.dart';
 import 'package:fl_clash/views/connection/requests.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -56,7 +55,7 @@ class ProxyCard extends ConsumerWidget {
                         ? const CommonCircleLoading()
                         : IconButton(
                             tooltip: context.appLocalizations.delayTest,
-                            icon: const Icon(Symbols.bolt, fill: 1),
+                            icon: const Icon(Icons.bolt),
                             iconSize: globalState.measure.labelSmallHeight - 2,
                             padding: const EdgeInsets.all(1),
                             onPressed: () => _handleTestCurrentDelay(ref),
@@ -124,12 +123,12 @@ class ProxyCard extends ConsumerWidget {
     final filter = TrackerInfoFilter(chains: {proxy.name});
     return [
       CommonPopupMenuItem(
-        icon: Symbols.bolt,
+        icon: Icons.bolt,
         label: appLocalizations.delayTest,
         onPressed: () => _handleTestCurrentDelay(ref),
       ),
       CommonPopupMenuItem(
-        icon: Symbols.view_timeline,
+        icon: Icons.view_timeline,
         label: appLocalizations.recentRequests,
         onPressed: () {
           BaseNavigator.push<void>(
@@ -139,7 +138,7 @@ class ProxyCard extends ConsumerWidget {
         },
       ),
       CommonPopupMenuItem(
-        icon: Symbols.ballot,
+        icon: Icons.ballot,
         label: appLocalizations.connections,
         onPressed: () {
           BaseNavigator.push<void>(
@@ -149,7 +148,7 @@ class ProxyCard extends ConsumerWidget {
         },
       ),
       CommonPopupMenuItem(
-        icon: Symbols.info,
+        icon: Icons.info,
         label: appLocalizations.details(appLocalizations.proxy),
         onPressed: _showDetails,
       ),

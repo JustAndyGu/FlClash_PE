@@ -6,7 +6,6 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_color_utilities/hct/hct.dart';
@@ -87,17 +86,17 @@ class _ThemeModeItem extends ConsumerWidget {
     );
     final List<ThemeModeItem> themeModeItems = [
       ThemeModeItem(
-        iconData: Symbols.auto_mode,
+        iconData: Icons.auto_mode,
         label: appLocalizations.auto,
         themeMode: ThemeMode.system,
       ),
       ThemeModeItem(
-        iconData: Symbols.light_mode,
+        iconData: Icons.light_mode,
         label: appLocalizations.light,
         themeMode: ThemeMode.light,
       ),
       ThemeModeItem(
-        iconData: Symbols.dark_mode,
+        iconData: Icons.dark_mode,
         label: appLocalizations.dark,
         themeMode: ThemeMode.dark,
       ),
@@ -287,7 +286,7 @@ class _PrimaryColorItemState extends ConsumerState<_PrimaryColorItem> {
               IconButton.filledTonal(
                 tooltip: context.appLocalizations.reset,
                 onPressed: _handleReset,
-                icon: const Icon(Symbols.replay),
+                icon: const Icon(Icons.replay),
               ),
           ],
           child: Container(
@@ -422,7 +421,7 @@ class _PrimaryColorTile extends StatelessWidget {
                   backgroundColor: context.colorScheme.errorContainer,
                   foregroundColor: context.colorScheme.onErrorContainer,
                 ),
-                icon: const Icon(Symbols.delete),
+                icon: const Icon(Icons.delete),
               ),
             ),
         ],
@@ -447,7 +446,7 @@ class _AddPrimaryColorTile extends StatelessWidget {
         tooltip: context.appLocalizations.add,
         onPressed: onPressed,
         style: IconButton.styleFrom(shape: AppShape.md),
-        icon: const Icon(Symbols.add),
+        icon: const Icon(Icons.add),
       ),
     );
   }
@@ -494,7 +493,7 @@ class _PrueBlackItem extends ConsumerWidget {
       themeSettingProvider.select((state) => state.pureBlack),
     );
     return ListItem.toggle(
-      leading: const Icon(Symbols.contrast),
+      leading: const Icon(Icons.contrast),
       title: Text(appLocalizations.pureBlackMode),
       value: prueBlack,
       onChanged: (value) {
@@ -515,7 +514,7 @@ class _MonochromeTrayIconItem extends ConsumerWidget {
       themeSettingProvider.select((state) => state.monochromeTrayIcon),
     );
     return ListItem.toggle(
-      leading: const Icon(Symbols.filter_b_and_w),
+      leading: const Icon(Icons.filter_b_and_w),
       title: Text(context.appLocalizations.monochromeTrayIcon),
       value: monochromeTrayIcon,
       onChanged: (value) {
@@ -536,7 +535,7 @@ class _PredictiveBackItem extends ConsumerWidget {
       themeSettingProvider.select((state) => state.predictiveBack),
     );
     return ListItem.toggle(
-      leading: const Icon(Symbols.swipe_right_alt),
+      leading: const Icon(Icons.swipe_right_alt),
       title: Text(context.appLocalizations.predictiveBack),
       value: predictiveBack,
       onChanged: (value) {
@@ -555,7 +554,7 @@ class _TvModeItem extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return _appSettingToggle(
       ref: ref,
-      icon: Symbols.tv,
+      icon: Icons.tv,
       title: context.appLocalizations.tvMode,
       select: (state) => state.tvMode,
       update: (state, value) => state.copyWith(tvMode: value),
@@ -570,7 +569,7 @@ class _TabAnimationItem extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return _appSettingToggle(
       ref: ref,
-      icon: Symbols.animation,
+      icon: Icons.animation,
       title: context.appLocalizations.tabAnimation,
       select: (state) => state.isAnimateToPage,
       update: (state, value) => state.copyWith(isAnimateToPage: value),
@@ -585,7 +584,7 @@ class _SwipeToSwitchPageItem extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return _appSettingToggle(
       ref: ref,
-      icon: Symbols.swipe,
+      icon: Icons.swipe,
       title: context.appLocalizations.swipeToSwitchPage,
       select: (state) => state.isSwipeToPage,
       update: (state, value) => state.copyWith(isSwipeToPage: value),
@@ -627,7 +626,7 @@ class _TextScaleFactorItem extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ListItem.toggle(
-          leading: const Icon(Symbols.text_fields),
+          leading: const Icon(Icons.text_fields),
           title: Text(appLocalizations.textScale),
           value: textScale.enable,
           onChanged: (value) {

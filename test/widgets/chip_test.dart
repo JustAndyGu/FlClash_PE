@@ -4,7 +4,6 @@ import 'package:fl_clash/widgets/chip.dart';
 import 'package:fl_clash/widgets/text.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -112,12 +111,12 @@ void main() {
       ),
     );
 
-    expect(find.byIcon(Symbols.close), findsNothing);
+    expect(find.byIcon(Icons.close), findsNothing);
     await tester.tap(find.text('direct', findRichText: true));
     await tester.pump();
 
     expect(presses, 1);
-    expect(find.byIcon(Symbols.close), findsNothing);
+    expect(find.byIcon(Icons.close), findsNothing);
   });
 
   testWidgets(
@@ -140,7 +139,7 @@ void main() {
         tester.element(find.byType(CommonChip)),
       ).colorScheme;
       expect(chipMaterial(tester).color, scheme.surfaceContainerHighest);
-      expect(find.byIcon(Symbols.close), findsNothing);
+      expect(find.byIcon(Icons.close), findsNothing);
 
       await tester.tap(find.text('curl', findRichText: true));
       await tester.pump();
@@ -149,9 +148,9 @@ void main() {
       expect(deletions, 0);
       await tester.pumpAndSettle();
       expect(chipMaterial(tester).color, scheme.errorContainer);
-      expect(find.byIcon(Symbols.close), findsOneWidget);
+      expect(find.byIcon(Icons.close), findsOneWidget);
 
-      await tester.tap(find.byIcon(Symbols.close));
+      await tester.tap(find.byIcon(Icons.close));
       await tester.pump();
 
       expect(presses, 0);
@@ -244,7 +243,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(chipMaterial(tester).color, scheme.errorContainer);
-    expect(find.byIcon(Symbols.close), findsOneWidget);
+    expect(find.byIcon(Icons.close), findsOneWidget);
     expect(deletions, 0);
 
     await gesture.moveTo(Offset.zero);
@@ -252,7 +251,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(chipMaterial(tester).color, scheme.surfaceContainerHighest);
-    expect(find.byIcon(Symbols.close), findsNothing);
+    expect(find.byIcon(Icons.close), findsNothing);
 
     await gesture.moveTo(
       tester.getCenter(find.text('curl', findRichText: true)),
@@ -289,14 +288,14 @@ void main() {
 
     expect(deletions, 0);
     expect(chipMaterial(tester).color, scheme.errorContainer);
-    expect(find.byIcon(Symbols.close), findsOneWidget);
+    expect(find.byIcon(Icons.close), findsOneWidget);
 
     Focus.of(tester.element(find.text('curl', findRichText: true))).unfocus();
     await tester.pump();
     await tester.pumpAndSettle();
 
     expect(chipMaterial(tester).color, scheme.surfaceContainerHighest);
-    expect(find.byIcon(Symbols.close), findsNothing);
+    expect(find.byIcon(Icons.close), findsNothing);
 
     Focus.of(
       tester.element(find.text('curl', findRichText: true)),
@@ -314,7 +313,7 @@ void main() {
         of: find.text(label, findRichText: true),
         matching: find.byType(CommonChip),
       ),
-      matching: find.byIcon(Symbols.close),
+      matching: find.byIcon(Icons.close),
     );
   }
 
@@ -334,19 +333,19 @@ void main() {
 
     await tester.tap(find.text('curl', findRichText: true));
     await tester.pumpAndSettle();
-    expect(find.byIcon(Symbols.close), findsOneWidget);
+    expect(find.byIcon(Icons.close), findsOneWidget);
 
     final chip = tester.getRect(find.byType(CommonChip));
     await tester.tapAt(chip.bottomRight + const Offset(32, 32));
     await tester.pumpAndSettle();
 
     expect(deletions, 0);
-    expect(find.byIcon(Symbols.close), findsNothing);
+    expect(find.byIcon(Icons.close), findsNothing);
 
     await tester.tap(find.text('curl', findRichText: true));
     await tester.pumpAndSettle();
     expect(deletions, 0);
-    expect(find.byIcon(Symbols.close), findsOneWidget);
+    expect(find.byIcon(Icons.close), findsOneWidget);
   });
 
   testWidgets(
@@ -385,12 +384,12 @@ void main() {
   testWidgets('CommonChip shows a leading category icon', (tester) async {
     await tester.pumpWidget(
       TestApp(
-        child: CommonChip(icon: Symbols.hub, label: 'tcp', onDeleted: () {}),
+        child: CommonChip(icon: Icons.hub, label: 'tcp', onDeleted: () {}),
       ),
     );
 
-    expect(find.byIcon(Symbols.hub), findsOneWidget);
+    expect(find.byIcon(Icons.hub), findsOneWidget);
     expect(find.text('tcp', findRichText: true), findsOneWidget);
-    expect(find.byIcon(Symbols.close), findsNothing);
+    expect(find.byIcon(Icons.close), findsNothing);
   });
 }

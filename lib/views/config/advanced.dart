@@ -8,7 +8,6 @@ import 'package:fl_clash/views/config/scripts.dart';
 import 'package:fl_clash/views/config/sniffer.dart';
 import 'package:fl_clash/widgets/list.dart';
 import 'package:fl_clash/widgets/scaffold.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,7 +23,7 @@ class AdvancedConfigView extends StatelessWidget {
       ListItem.open(
         title: Text(appLocalizations.network),
         subtitle: Text(appLocalizations.networkDesc),
-        leading: const Icon(Symbols.link),
+        leading: const Icon(Icons.link),
         blur: false,
         widget: BaseScaffold(
           title: appLocalizations.network,
@@ -35,7 +34,7 @@ class AdvancedConfigView extends StatelessWidget {
       ListItem.open(
         title: const Text('DNS'),
         subtitle: Text(appLocalizations.dnsDesc),
-        leading: const Icon(Symbols.dns),
+        leading: const Icon(Icons.dns),
         widget: BaseScaffold(
           title: 'DNS',
           actions: [
@@ -55,7 +54,7 @@ class AdvancedConfigView extends StatelessWidget {
                         .update((state) => state.copyWith(dns: defaultDns));
                   },
                   tooltip: appLocalizations.reset,
-                  icon: const Icon(Symbols.replay),
+                  icon: const Icon(Icons.replay),
                 );
               },
             ),
@@ -67,7 +66,7 @@ class AdvancedConfigView extends StatelessWidget {
       ListItem.open(
         title: const Text('NTP'),
         subtitle: Text(appLocalizations.ntpDesc),
-        leading: const Icon(Symbols.schedule),
+        leading: const Icon(Icons.schedule),
         widget: BaseScaffold(
           title: 'NTP',
           actions: [
@@ -87,7 +86,7 @@ class AdvancedConfigView extends StatelessWidget {
                         .update((state) => state.copyWith(ntp: defaultNtp));
                   },
                   tooltip: appLocalizations.reset,
-                  icon: const Icon(Symbols.replay),
+                  icon: const Icon(Icons.replay),
                 );
               },
             ),
@@ -99,7 +98,7 @@ class AdvancedConfigView extends StatelessWidget {
       ListItem.open(
         title: Text(appLocalizations.sniffer),
         subtitle: Text(appLocalizations.snifferDesc),
-        leading: const Icon(Symbols.radar),
+        leading: const Icon(Icons.radar),
         widget: BaseScaffold(
           title: appLocalizations.sniffer,
           actions: [
@@ -121,7 +120,7 @@ class AdvancedConfigView extends StatelessWidget {
                         );
                   },
                   tooltip: appLocalizations.reset,
-                  icon: const Icon(Symbols.replay),
+                  icon: const Icon(Icons.replay),
                 );
               },
             ),
@@ -133,14 +132,14 @@ class AdvancedConfigView extends StatelessWidget {
       ListItem.open(
         title: Text(appLocalizations.addedRules),
         subtitle: Text(appLocalizations.controlGlobalAddedRules),
-        leading: const Icon(Symbols.library_books),
+        leading: const Icon(Icons.library_books),
         widget: const AddedRulesView(),
         blur: false,
       ),
       ListItem.open(
         title: Text(appLocalizations.script),
         subtitle: Text(appLocalizations.overrideScript),
-        leading: const Icon(Symbols.code_xml),
+        leading: const Icon(Icons.rocket),
         widget: const ScriptsView(),
         blur: false,
       ),

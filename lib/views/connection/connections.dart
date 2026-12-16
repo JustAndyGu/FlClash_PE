@@ -6,7 +6,6 @@ import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -77,7 +76,7 @@ class _ConnectionsViewState extends ConsumerState<ConnectionsView>
           if (!mounted) return;
           await _refreshConnections();
         },
-        icon: const Icon(Symbols.sort),
+        icon: const Icon(Icons.sort),
       ),
     ];
   }
@@ -238,7 +237,7 @@ class _ConnectionsViewState extends ConsumerState<ConnectionsView>
                   await _refreshConnections();
                 },
                 label: appLocalizations.closeAll,
-                icon: const Icon(Symbols.clear_all),
+                icon: const Icon(Icons.clear_all),
               ),
       ),
       body: ValueListenableBuilder<TrackerInfosState>(
@@ -273,7 +272,7 @@ class _ConnectionsViewState extends ConsumerState<ConnectionsView>
                         context,
                       ).closeButtonTooltip,
                       iconSize: 20,
-                      icon: const Icon(Symbols.close),
+                      icon: const Icon(Icons.close),
                       onPressed: () {
                         _handleCloseConnection(trackerInfo.id);
                       },
@@ -345,7 +344,7 @@ class _ConnectionSortView extends StatelessWidget {
                     isSelected: sortType == type && sortAscending == ascending,
                     onPressed: () => onSortChanged(type, ascending),
                     icon: Icon(
-                      ascending ? Symbols.arrow_upward : Symbols.arrow_downward,
+                      ascending ? Icons.arrow_upward : Icons.arrow_downward,
                     ),
                   ),
               ],

@@ -9,7 +9,6 @@ import 'package:fl_clash/views/profiles/age_key_generator.dart';
 import 'package:fl_clash/views/profiles/overwrite/overwrite.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -82,7 +81,7 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
               onPressed: () {
                 _updateProfiles(profiles);
               },
-              icon: const Icon(Symbols.sync),
+              icon: const Icon(Icons.sync),
             ),
             IconButton(
               tooltip: context.appLocalizations.profilesSort,
@@ -94,7 +93,7 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
                   },
                 );
               },
-              icon: const Icon(Symbols.sort),
+              icon: const Icon(Icons.sort),
               iconSize: 26,
             ),
           ]
@@ -104,7 +103,7 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
   Widget _buildFAB() {
     return CommonFloatingActionButton(
       onPressed: _handleShowAddExtendPage,
-      icon: const Icon(Symbols.add),
+      icon: const Icon(Icons.add),
       label: context.appLocalizations.addProfile,
     );
   }
@@ -269,7 +268,7 @@ class ProfileItem extends ConsumerWidget {
         title: context.appLocalizations.edit,
         actions: [
           IconButtonData(
-            icon: Symbols.key,
+            icon: Icons.key,
             tooltip: context.appLocalizations.ageKeyGenerateTitle,
             onPressed: () {
               dialogs.showCommonDialog<void>(
@@ -347,14 +346,14 @@ class ProfileItem extends ConsumerWidget {
         isUrl && subscriptionInfo != null && subscriptionInfo.total > 0;
     return [
       CommonPopupMenuItem(
-        icon: Symbols.edit,
+        icon: Icons.edit,
         label: appLocalizations.edit,
         onPressed: () {
           _handleShowEditExtendPage(context);
         },
       ),
       CommonPopupMenuItem(
-        icon: Symbols.visibility,
+        icon: Icons.visibility,
         label: appLocalizations.preview,
         onPressed: () {
           _handlePreview(context);
@@ -362,18 +361,18 @@ class ProfileItem extends ConsumerWidget {
       ),
       if (isUrl)
         CommonPopupMenuItem(
-          icon: Symbols.sync_alt_sharp,
+          icon: Icons.sync_alt_sharp,
           label: appLocalizations.sync,
           onPressed: () {
             updateProfile(ref);
           },
         ),
       CommonPopupMenuItem(
-        icon: Symbols.emergency,
+        icon: Icons.emergency,
         label: appLocalizations.more,
         subItems: [
           CommonPopupMenuItem(
-            icon: Symbols.extension,
+            icon: Icons.extension,
             label: appLocalizations.override,
             onPressed: () {
               _handlePushGenProfilePage(context, profile.id);
@@ -381,7 +380,7 @@ class ProfileItem extends ConsumerWidget {
           ),
           if (hasSubscriptionInfo)
             CommonPopupMenuItem(
-              icon: Symbols.data_usage,
+              icon: Icons.data_usage,
               label: appLocalizations.subscriptionInfo,
               onPressed: () {
                 _handleShowSubscriptionInfo(context);
@@ -389,14 +388,14 @@ class ProfileItem extends ConsumerWidget {
             ),
           if (isUrl)
             CommonPopupMenuItem(
-              icon: Symbols.content_copy,
+              icon: Icons.content_copy,
               label: appLocalizations.copyLink,
               onPressed: () {
                 _handleCopyLink(context);
               },
             ),
           CommonPopupMenuItem(
-            icon: Symbols.file_copy,
+            icon: Icons.file_copy,
             label: appLocalizations.exportFile,
             onPressed: () {
               _handleExportFile(context);
@@ -406,7 +405,7 @@ class ProfileItem extends ConsumerWidget {
       ),
       CommonPopupMenuItem(
         danger: true,
-        icon: Symbols.delete,
+        icon: Icons.delete,
         label: appLocalizations.delete,
         onPressed: () {
           _handleDeleteProfile(context, ref);
@@ -470,7 +469,7 @@ class ProfileItem extends ConsumerWidget {
                                   onPressed: () {
                                     open(targetContext: buttonContext);
                                   },
-                                  icon: const Icon(Symbols.more_vert),
+                                  icon: const Icon(Icons.more_vert),
                                 );
                               },
                             ),
@@ -575,7 +574,7 @@ class _ReorderableProfilesSheetState
       child: ReorderableDelayedDragStartListener(
         index: index,
         child: DecorationListItem(
-          trailing: const Icon(Symbols.drag_handle),
+          trailing: const Icon(Icons.drag_handle),
           title: Text(profile.realLabel),
         ),
       ),
@@ -594,7 +593,7 @@ class _ReorderableProfilesSheetState
       sheetTransparentToolBar: true,
       actions: [
         IconButtonData(
-          icon: Symbols.check,
+          icon: Icons.check,
           onPressed: _handleSave,
           tooltip: context.appLocalizations.save,
         ),

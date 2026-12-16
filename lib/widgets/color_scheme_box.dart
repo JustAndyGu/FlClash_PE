@@ -1,6 +1,5 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/providers/providers.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -79,7 +78,7 @@ class ColorSchemeBox extends StatelessWidget {
                         child: Padding(
                           padding: const EdgeInsets.all(2),
                           child: Icon(
-                            Symbols.colorize,
+                            Icons.colorize,
                             size: 16,
                             color: colorScheme.onSurface,
                           ),

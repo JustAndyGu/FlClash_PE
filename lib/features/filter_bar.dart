@@ -1,6 +1,5 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FilterChipData {
@@ -202,7 +201,7 @@ class _FilterAddButtonState extends State<_FilterAddButton> {
           visualDensity: VisualDensity.compact,
           tooltip: context.appLocalizations.filter,
           onPressed: () => open(targetContext: context),
-          icon: const Icon(Symbols.add),
+          icon: const Icon(Icons.add),
         );
       },
     );
@@ -292,7 +291,7 @@ class FilterToggleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const icon = Icon(Symbols.filter_alt);
+    const icon = Icon(Icons.filter_alt);
     final tooltip = context.appLocalizations.filter;
     if (visible || active) {
       return IconButton.filledTonal(

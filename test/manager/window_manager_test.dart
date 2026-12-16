@@ -9,7 +9,6 @@ import 'package:fl_clash/manager/window_manager.dart';
 import 'package:fl_clash/models/config.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -394,6 +393,13 @@ void main() {
       (widget) => widget is CaptionIcon && widget.glyph == glyph,
     );
 
+    Finder pinIcon() => find.byWidgetPredicate(
+      (widget) =>
+          widget is Icon &&
+          (widget.icon == Icons.push_pin ||
+              widget.icon == Icons.push_pin_outlined),
+    );
+
     String tooltipOf(WidgetTester tester, Finder icon) {
       return tester
           .widget<IconButton>(
@@ -406,7 +412,7 @@ void main() {
       await pumpActions(tester);
 
       expect(
-        tooltipOf(tester, find.byIcon(Symbols.push_pin)),
+        tooltipOf(tester, pinIcon()),
         currentAppLocalizations.pinWindow,
       );
       expect(
@@ -435,7 +441,7 @@ void main() {
       await tester.pump();
 
       expect(
-        tooltipOf(tester, find.byIcon(Symbols.push_pin)),
+        tooltipOf(tester, pinIcon()),
         currentAppLocalizations.unpinWindow,
       );
       expect(
@@ -465,7 +471,7 @@ void main() {
     testWidgets('each button reports its own press', (tester) async {
       await pumpActions(tester);
 
-      await tester.tap(find.byIcon(Symbols.push_pin));
+      await tester.tap(pinIcon());
       await tester.tap(glyph(CaptionGlyph.minimize));
       await tester.tap(glyph(CaptionGlyph.maximize));
       await tester.tap(glyph(CaptionGlyph.close));

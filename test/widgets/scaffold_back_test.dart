@@ -11,7 +11,6 @@ import 'package:fl_clash/views/dashboard/dashboard.dart';
 import 'package:fl_clash/views/logs.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -206,7 +205,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(Symbols.search));
+    await tester.tap(find.byIcon(Icons.search));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsOneWidget);
 
@@ -239,16 +238,13 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(Symbols.search));
+    await tester.tap(find.byIcon(Icons.search));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Regex search'));
     await tester.pumpAndSettle();
 
     expect(useRegex, isTrue);
-    expect(
-      tester.widget<Icon>(find.byIcon(Symbols.regular_expression)).fill,
-      1,
-    );
+    expect(find.byIcon(Icons.code), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), '[');
     await tester.pump();
@@ -284,7 +280,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(Symbols.search));
+    await tester.tap(find.byIcon(Icons.search));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsOneWidget);
 
@@ -446,7 +442,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
 
     final deleteButton = find.ancestor(
-      of: find.byIcon(Symbols.close).first,
+      of: find.byIcon(Icons.close).first,
       matching: find.byType(IconButton),
     );
     tester.widget<IconButton>(deleteButton).onPressed!();

@@ -10,7 +10,6 @@ import 'package:fl_clash/widgets/animated_visibility.dart';
 import 'package:fl_clash/widgets/focus.dart';
 import 'package:fl_clash/widgets/icon.dart';
 import 'package:flutter/foundation.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/window_manager.dart';
@@ -198,14 +197,10 @@ class _SidebarRail extends StatelessWidget {
             unselectedLabelTextStyle: unselectedLabelStyle,
             selectedIconTheme: IconThemeData(
               size: 24.0,
-              fill: 1.0,
-              opticalSize: 24.0,
               color: context.colorScheme.onSecondaryContainer,
             ),
             unselectedIconTheme: IconThemeData(
               size: 24.0,
-              fill: 0.0,
-              opticalSize: 24.0,
               color: context.colorScheme.onSurfaceVariant,
             ),
             destinations: [
@@ -333,7 +328,7 @@ class AppSidebarContainer extends ConsumerWidget {
                             );
                       },
                       icon: Icon(
-                        Symbols.menu,
+                        Icons.menu,
                         color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),

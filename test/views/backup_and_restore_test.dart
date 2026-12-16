@@ -10,7 +10,6 @@ import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/providers/database.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/views/backup_and_restore.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -722,7 +721,7 @@ void main() {
       await pumpDialog(tester, const WebDAVFormDialog());
 
       final toggle = find.descendant(
-        of: find.widgetWithIcon(TextFormField, Symbols.password),
+        of: find.widgetWithIcon(TextFormField, Icons.password),
         matching: find.byType(IconButton),
       );
       expect(tester.widget<IconButton>(toggle).tooltip, 'Show password');
@@ -737,15 +736,15 @@ void main() {
       await pumpDialog(tester, const WebDAVFormDialog());
 
       await tester.enterText(
-        find.widgetWithIcon(TextFormField, Symbols.link),
+        find.widgetWithIcon(TextFormField, Icons.link),
         'not-a-url',
       );
       await tester.enterText(
-        find.widgetWithIcon(TextFormField, Symbols.account_circle),
+        find.widgetWithIcon(TextFormField, Icons.account_circle),
         'alice',
       );
       await tester.enterText(
-        find.widgetWithIcon(TextFormField, Symbols.password),
+        find.widgetWithIcon(TextFormField, Icons.password),
         'secret',
       );
       await tester.tap(find.widgetWithText(TextButton, 'Save'));
@@ -760,15 +759,15 @@ void main() {
       await pumpDialog(tester, const WebDAVFormDialog());
 
       await tester.enterText(
-        find.widgetWithIcon(TextFormField, Symbols.link),
+        find.widgetWithIcon(TextFormField, Icons.link),
         'https://dav.example.com/remote',
       );
       await tester.enterText(
-        find.widgetWithIcon(TextFormField, Symbols.account_circle),
+        find.widgetWithIcon(TextFormField, Icons.account_circle),
         'alice',
       );
       await tester.enterText(
-        find.widgetWithIcon(TextFormField, Symbols.password),
+        find.widgetWithIcon(TextFormField, Icons.password),
         'secret',
       );
       await tester.tap(find.widgetWithText(TextButton, 'Save'));
@@ -788,11 +787,11 @@ void main() {
         await pumpDialog(tester, const WebDAVFormDialog());
 
         await tester.enterText(
-          find.widgetWithIcon(TextFormField, Symbols.link),
+          find.widgetWithIcon(TextFormField, Icons.link),
           'https://dav.example.com/remote',
         );
         await tester.enterText(
-          find.widgetWithIcon(TextFormField, Symbols.account_circle),
+          find.widgetWithIcon(TextFormField, Icons.account_circle),
           user,
         );
         await tester.tap(find.widgetWithText(TextButton, 'Save'));
@@ -814,7 +813,7 @@ void main() {
       await pumpDialog(tester, const WebDAVFormDialog(dav: _existing));
 
       await tester.enterText(
-        find.widgetWithIcon(TextFormField, Symbols.account_circle),
+        find.widgetWithIcon(TextFormField, Icons.account_circle),
         'bob',
       );
       await tester.tap(find.widgetWithText(TextButton, 'Save'));
@@ -849,10 +848,10 @@ void main() {
     testWidgets('toggles password visibility', (tester) async {
       await pumpDialog(tester, const WebDAVFormDialog(dav: _existing));
 
-      expect(find.byIcon(Symbols.visibility), findsOneWidget);
-      await tester.tap(find.byIcon(Symbols.visibility));
+      expect(find.byIcon(Icons.visibility), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.visibility));
       await tester.pumpAndSettle();
-      expect(find.byIcon(Symbols.visibility_off), findsOneWidget);
+      expect(find.byIcon(Icons.visibility_off), findsOneWidget);
     });
   });
 }

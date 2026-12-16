@@ -1,6 +1,5 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OverlayNetworkLoginItem extends StatelessWidget {
@@ -12,7 +11,7 @@ class OverlayNetworkLoginItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
     return DecorationListItem(
-      leading: const Icon(Symbols.login),
+      leading: const Icon(Icons.login),
       title: Text(appLocalizations.needsLogin),
       subtitle: Text(url, maxLines: 1, overflow: TextOverflow.ellipsis),
       onPressed: () {
@@ -22,7 +21,7 @@ class OverlayNetworkLoginItem extends StatelessWidget {
         onPressed: () {
           dialogs.openUrl(url);
         },
-        icon: const Icon(Symbols.open_in_new),
+        icon: const Icon(Icons.open_in_new),
         label: Text(appLocalizations.signIn),
       ),
     );

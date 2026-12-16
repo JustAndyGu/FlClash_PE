@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 typedef DetailItem = ({String name, String value, bool copyable});
@@ -55,7 +54,7 @@ class DetailsDialog extends StatelessWidget {
       trailing: item.copyable
           ? IconButton(
               tooltip: context.appLocalizations.copy,
-              icon: const Icon(Symbols.content_copy, size: 18),
+              icon: const Icon(Icons.content_copy, size: 18),
               onPressed: () => copyText(context, item.value),
             )
           : null,

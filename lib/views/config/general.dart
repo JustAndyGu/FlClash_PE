@@ -7,7 +7,6 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/views/config/on_demand.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -819,14 +818,14 @@ class _ExternalControllerDialogState
                     IconButton(
                       tooltip: appLocalizations.random,
                       onPressed: _enabled ? _handleRandomSecret : null,
-                      icon: const Icon(Symbols.casino),
+                      icon: const Icon(Icons.casino),
                     ),
                     IconButton(
                       tooltip: appLocalizations.copy,
                       onPressed: () {
                         copyText(context, _secretController.text);
                       },
-                      icon: const Icon(Symbols.content_copy),
+                      icon: const Icon(Icons.content_copy),
                     ),
                   ],
                 ),

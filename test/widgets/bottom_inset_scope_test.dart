@@ -2,7 +2,6 @@ import 'package:fl_clash/widgets/float_layout.dart';
 import 'package:fl_clash/widgets/inherited.dart';
 import 'package:fl_clash/widgets/scaffold.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/test_app.dart';
@@ -33,7 +32,7 @@ void main() {
         body: const SizedBox(),
         floatingActionButton: FloatingActionButton(
           onPressed: () {},
-          child: const Icon(Symbols.add),
+          child: const Icon(Icons.add),
         ),
       );
       return TestApp(
@@ -70,7 +69,7 @@ void main() {
             floatingActionButton: withFab
                 ? FloatingActionButton(
                     onPressed: () {},
-                    child: const Icon(Symbols.add),
+                    child: const Icon(Icons.add),
                   )
                 : null,
           ),
@@ -111,7 +110,7 @@ void main() {
             floatingActionButton: withFab
                 ? FloatingActionButton(
                     onPressed: () {},
-                    child: const Icon(Symbols.add),
+                    child: const Icon(Icons.add),
                   )
                 : null,
           ),
@@ -142,7 +141,7 @@ void main() {
             body: contentProbe(),
             floatingActionButton: FloatingActionButton(
               onPressed: () {},
-              child: const Icon(Symbols.add),
+              child: const Icon(Icons.add),
             ),
           ),
         ),
@@ -167,7 +166,7 @@ void main() {
               floatingWidget: FloatWrapper(
                 child: FloatingActionButton(
                   onPressed: () {},
-                  child: const Icon(Symbols.save),
+                  child: const Icon(Icons.save),
                 ),
               ),
               child: contentProbe(),

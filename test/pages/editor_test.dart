@@ -4,7 +4,6 @@ import 'package:fl_clash/pages/editor.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/widgets/popup.dart';
 import 'package:flutter/gestures.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -264,7 +263,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final search = find.widgetWithIcon(IconButton, Symbols.search);
+    final search = find.widgetWithIcon(IconButton, Icons.search);
     expect(find.byType(FindPanel), findsNothing);
     expect(tester.widget<IconButton>(search).onPressed, isNotNull);
 

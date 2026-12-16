@@ -10,7 +10,6 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/views/profiles/overwrite/custom/proxy_providers.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -153,7 +152,7 @@ class _ProxyGroupItem extends ConsumerWidget {
             child: Container(
               padding: const EdgeInsets.all(12),
               color: Colors.transparent,
-              child: const Icon(Symbols.drag_handle),
+              child: const Icon(Icons.drag_handle),
             ),
           ),
         ],
@@ -280,7 +279,7 @@ class _EditProxyGroupViewState extends ConsumerState<_EditProxyGroupView> {
                   : (!includeAllProviders
                         ? _NumberCard(number: use.length)
                         : const _CheckIcon()),
-              const Icon(Symbols.arrow_forward_ios),
+              const Icon(Icons.arrow_forward_ios),
             ],
           ),
           onPressed: _handleToProvidersView,
@@ -463,7 +462,7 @@ class _EditProxyGroupViewState extends ConsumerState<_EditProxyGroupView> {
                   : (!includeAllProxies
                         ? _NumberCard(number: proxies.length)
                         : const _CheckIcon()),
-              const Icon(Symbols.arrow_forward_ios),
+              const Icon(Icons.arrow_forward_ios),
             ],
           ),
           onPressed: _handleToProxiesView,
@@ -629,7 +628,7 @@ class _EditProxyGroupViewState extends ConsumerState<_EditProxyGroupView> {
       sheetTransparentToolBar: true,
       actions: [
         IconButtonData(
-          icon: Symbols.check,
+          icon: Icons.check,
           onPressed: _handleSave,
           tooltip: context.appLocalizations.save,
         ),
@@ -719,7 +718,7 @@ class _CheckIcon extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(6),
       child: Icon(
-        Symbols.check_circle_outline,
+        Icons.check_circle_outline,
         size: 20.ap,
         color: Colors.greenAccent.harmonizeWith(context.colorScheme.primary),
       ),

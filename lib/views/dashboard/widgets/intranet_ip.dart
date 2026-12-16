@@ -5,7 +5,6 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,9 +27,9 @@ class IntranetIP extends ConsumerWidget {
       child: DashboardActionCard(
         onPressed: _showInterfaceIpDialog,
         onLongPress: _showInterfaceIpDialog,
-        leading: Icon(Symbols.devices, color: titleColor),
+        leading: Icon(Icons.devices, color: titleColor),
         title: appLocalizations.intranetIP,
-        actionIcon: Symbols.info,
+        actionIcon: Icons.info,
         actionTooltip: appLocalizations.details(appLocalizations.intranetIP),
         onActionPressed: _showInterfaceIpDialog,
         child: Container(
@@ -117,7 +116,7 @@ class _IntranetIpDialogState extends State<_IntranetIpDialog> {
       ),
       trailing: IconButton(
         tooltip: context.appLocalizations.copy,
-        icon: const Icon(Symbols.content_copy, size: 14),
+        icon: const Icon(Icons.content_copy, size: 14),
         onPressed: ip.isNotEmpty ? () => copyText(context, ip) : null,
       ),
     );

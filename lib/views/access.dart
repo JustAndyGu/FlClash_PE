@@ -7,7 +7,6 @@ import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -141,8 +140,8 @@ class _AccessViewState extends ConsumerState<AccessView> {
       ),
       icon: FadeRotationScaleBox(
         child: isSelectedAll
-            ? const Icon(Symbols.deselect, key: ValueKey(true))
-            : const Icon(Symbols.select_all, key: ValueKey(false)),
+            ? const Icon(Icons.deselect, key: ValueKey(true))
+            : const Icon(Icons.select_all, key: ValueKey(false)),
       ),
     );
   }
@@ -307,39 +306,39 @@ class _AccessViewState extends ConsumerState<AccessView> {
       IconButton(
         tooltip: appLocalizations.search,
         onPressed: _handleSearch,
-        icon: const Icon(Symbols.search),
+        icon: const Icon(Icons.search),
       ),
       CommonPopupBox(
         targetBuilder: (open) {
           return IconButton(
             tooltip: appLocalizations.more,
             onPressed: open,
-            icon: const Icon(Symbols.more_vert),
+            icon: const Icon(Icons.more_vert),
           );
         },
         popupBuilder: (_) => CommonPopupMenu(
           items: [
             CommonPopupMenuItem(
-              icon: Symbols.tune,
+              icon: Icons.tune,
               label: appLocalizations.settings,
               onPressed: _handleToSetting,
             ),
             CommonPopupMenuItem(
-              icon: Symbols.emergency,
+              icon: Icons.emergency,
               label: appLocalizations.action,
               subItems: [
                 CommonPopupMenuItem(
-                  icon: Symbols.auto_awesome,
+                  icon: Icons.auto_awesome,
                   label: appLocalizations.intelligentSelected,
                   onPressed: _intelligentSelected,
                 ),
                 CommonPopupMenuItem(
-                  icon: Symbols.content_copy,
+                  icon: Icons.content_copy,
                   label: appLocalizations.clipboardExport,
                   onPressed: _exportToClipboard,
                 ),
                 CommonPopupMenuItem(
-                  icon: Symbols.content_paste,
+                  icon: Icons.content_paste,
                   label: appLocalizations.clipboardImport,
                   onPressed: _importFormClipboard,
                 ),
@@ -414,7 +413,7 @@ class _AccessViewState extends ConsumerState<AccessView> {
       illustration: NullStatusIllustration.permission,
       action: FilledButton.tonalIcon(
         onPressed: _handleGrantInstalledAppsPermission,
-        icon: const Icon(Symbols.lock_open),
+        icon: const Icon(Icons.lock_open),
         label: Text(appLocalizations.authorize),
       ),
     );
@@ -445,7 +444,7 @@ class _AccessViewState extends ConsumerState<AccessView> {
             spacing: 12,
             children: [
               if (!enable)
-                Icon(Symbols.info, color: colorScheme.onSurfaceVariant),
+                Icon(Icons.info, color: colorScheme.onSurfaceVariant),
               Expanded(
                 child: Text(
                   describe,
@@ -515,7 +514,7 @@ class _AccessViewState extends ConsumerState<AccessView> {
   Widget _buildControlHeader(AccessControlProps accessControl) {
     final appLocalizations = context.appLocalizations;
     return ListItem.toggle(
-      leading: const Icon(Symbols.apps),
+      leading: const Icon(Icons.apps),
       title: Text(appLocalizations.appAccessControl),
       subtitle: Text(appLocalizations.accessControlDesc),
       value: accessControl.enable,
@@ -629,8 +628,8 @@ class AccessControlPanel extends ConsumerStatefulWidget {
 class _AccessControlPanelState extends ConsumerState<AccessControlPanel> {
   IconData _getIconWithAccessControlMode(AccessControlMode mode) {
     return switch (mode) {
-      AccessControlMode.acceptSelected => Symbols.adjust,
-      AccessControlMode.rejectSelected => Symbols.block,
+      AccessControlMode.acceptSelected => Icons.adjust,
+      AccessControlMode.rejectSelected => Icons.block,
     };
   }
 
@@ -653,9 +652,9 @@ class _AccessControlPanelState extends ConsumerState<AccessControlPanel> {
 
   IconData _getIconWithProxiesSortType(AccessSortType type) {
     return switch (type) {
-      AccessSortType.none => Symbols.sort,
-      AccessSortType.name => Symbols.sort_by_alpha,
-      AccessSortType.time => Symbols.timeline,
+      AccessSortType.none => Icons.sort,
+      AccessSortType.name => Icons.sort_by_alpha,
+      AccessSortType.time => Icons.timeline,
     };
   }
 

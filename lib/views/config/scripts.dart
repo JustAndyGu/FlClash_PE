@@ -9,7 +9,6 @@ import 'package:fl_clash/pages/editor.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -323,17 +322,17 @@ class _ScriptsViewState extends ConsumerState<ScriptsView> {
           popupBuilder: (_) => CommonPopupMenu(
             items: [
               CommonPopupMenuItem(
-                icon: Symbols.edit,
+                icon: Icons.edit,
                 label: appLocalizations.startFromScratch,
                 onPressed: _handleToEditor,
               ),
               CommonPopupMenuItem(
-                icon: Symbols.cloud_download,
+                icon: Icons.cloud_download,
                 label: appLocalizations.importUrl,
                 onPressed: _handleImportFromUrl,
               ),
               CommonPopupMenuItem(
-                icon: Symbols.upload_file,
+                icon: Icons.upload_file,
                 label: appLocalizations.importFile,
                 onPressed: _handleImportFromFile,
               ),
@@ -382,25 +381,25 @@ class _ScriptItemMenu extends ConsumerWidget {
                 popupBuilder: (_) => CommonPopupMenu(
                   items: [
                     CommonPopupMenuItem(
-                      icon: Symbols.edit,
+                      icon: Icons.edit,
                       label: appLocalizations.edit,
                       onPressed: onEdit,
                     ),
                     if (script.url != null) ...[
                       CommonPopupMenuItem(
-                        icon: Symbols.link,
+                        icon: Icons.link,
                         label: appLocalizations.url,
                         onPressed: onEditUrl,
                       ),
                       CommonPopupMenuItem(
-                        icon: Symbols.sync,
+                        icon: Icons.sync,
                         label: appLocalizations.sync,
                         onPressed: onUpdate,
                       ),
                     ],
                     CommonPopupMenuItem(
                       danger: true,
-                      icon: Symbols.delete,
+                      icon: Icons.delete,
                       label: appLocalizations.delete,
                       onPressed: onDelete,
                     ),
@@ -412,7 +411,7 @@ class _ScriptItemMenu extends ConsumerWidget {
                     onPressed: () {
                       open();
                     },
-                    icon: const Icon(Symbols.more_vert),
+                    icon: const Icon(Icons.more_vert),
                   );
                 },
               ),

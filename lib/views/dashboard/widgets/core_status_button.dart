@@ -6,7 +6,6 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -107,7 +106,7 @@ class _CoreStatusButtonState extends ConsumerState<CoreStatusButton> {
                   },
                 ),
                 onPressed: _handleConnection,
-                icon: const Icon(Symbols.check, fontWeight: FontWeight.w900),
+                icon: const Icon(Icons.check),
               )
             : FilledButton.icon(
                 key: ValueKey(coreStatus),
@@ -141,13 +140,9 @@ class _CoreStatusButtonState extends ConsumerState<CoreStatusButton> {
                         color: context.colorScheme.onPrimary,
                       ),
                     ),
-                    CoreStatus.connected => const Icon(
-                      Symbols.check_sharp,
-                      fontWeight: FontWeight.w900,
-                    ),
+                    CoreStatus.connected => const Icon(Icons.check_sharp),
                     CoreStatus.disconnected => const Icon(
-                      Symbols.restart_alt_sharp,
-                      fontWeight: FontWeight.w900,
+                      Icons.restart_alt_sharp,
                     ),
                   },
                 ),

@@ -6,7 +6,6 @@ import 'package:fl_clash/models/common.dart';
 import 'package:fl_clash/models/state.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -190,7 +189,7 @@ class _AddOrEditRuleViewState extends ConsumerState<_AddOrEditRuleView> {
               ),
             ),
           ),
-          const Icon(Symbols.arrow_forward_ios),
+          const Icon(Icons.arrow_forward_ios),
         ],
       ),
     );
@@ -273,7 +272,7 @@ class _AddOrEditRuleViewState extends ConsumerState<_AddOrEditRuleView> {
               ),
             ),
           ),
-          const Icon(Symbols.arrow_forward_ios),
+          const Icon(Icons.arrow_forward_ios),
         ],
       ),
     );
@@ -356,7 +355,7 @@ class _AddOrEditRuleViewState extends ConsumerState<_AddOrEditRuleView> {
                       );
                     },
                     icon: Icon(
-                      Symbols.info,
+                      Icons.info,
                       size: 16.ap,
                       color: foregroundColor,
                     ),
@@ -376,7 +375,7 @@ class _AddOrEditRuleViewState extends ConsumerState<_AddOrEditRuleView> {
                 ),
               ),
               const SizedBox(width: 4),
-              Icon(Symbols.arrow_forward_ios, color: foregroundColor),
+              Icon(Icons.arrow_forward_ios, color: foregroundColor),
             ],
           ),
         );
@@ -440,7 +439,7 @@ class _AddOrEditRuleViewState extends ConsumerState<_AddOrEditRuleView> {
               ),
             ),
           ),
-          const Icon(Symbols.arrow_forward_ios),
+          const Icon(Icons.arrow_forward_ios),
         ],
       ),
     );
@@ -507,7 +506,7 @@ class _AddOrEditRuleViewState extends ConsumerState<_AddOrEditRuleView> {
     return AdaptiveSheetScaffold(
       actions: [
         IconButtonData(
-          icon: Symbols.check,
+          icon: Icons.check,
           onPressed: _handleSave,
           tooltip: context.appLocalizations.save,
         ),

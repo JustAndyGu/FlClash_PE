@@ -3,7 +3,6 @@ import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/views/config/general.dart';
 import 'package:fl_clash/views/config/network.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -99,7 +98,7 @@ class TUNButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _QuickSwitchCard(
       label: context.appLocalizations.tun,
-      iconData: Symbols.stacked_line_chart,
+      iconData: Icons.stacked_line_chart,
       itemsBuilder: (_) => [
         if (system.isDesktop) const TUNItem(),
         const TunStackItem(),
@@ -122,7 +121,7 @@ class SystemProxyButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _QuickSwitchCard(
       label: context.appLocalizations.systemProxy,
-      iconData: Symbols.shuffle,
+      iconData: Icons.shuffle,
       itemsBuilder: (_) => const [SystemProxyItem(), BypassDomainItem()],
       selector: networkSettingProvider.select((state) => state.systemProxy),
       onChanged: (ref, value) {
@@ -141,7 +140,7 @@ class VpnButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _QuickSwitchCard(
       label: 'VPN',
-      iconData: Symbols.stacked_line_chart,
+      iconData: Icons.stacked_line_chart,
       itemsBuilder: (_) => const [
         VPNItem(),
         VpnSystemProxyItem(),
@@ -165,7 +164,7 @@ class AllowLanButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _QuickSwitchCard(
       label: context.appLocalizations.allowLan,
-      iconData: Symbols.lan,
+      iconData: Icons.lan,
       itemsBuilder: (ref) => [
         const AllowLanItem(),
         const PortItem(),
@@ -191,7 +190,7 @@ class Ipv6Button extends StatelessWidget {
   Widget build(BuildContext context) {
     return _QuickSwitchCard(
       label: 'IPv6',
-      iconData: Symbols.language,
+      iconData: Icons.language,
       selector: patchClashConfigProvider.select((state) => state.ipv6),
       onChanged: (ref, value) {
         ref
@@ -209,7 +208,7 @@ class ExternalControllerButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _QuickSwitchCard(
       label: context.appLocalizations.externalController,
-      iconData: Symbols.api,
+      iconData: Icons.api,
       itemsBuilder: (_) => const [ExternalControllerItem()],
       selector: patchClashConfigProvider.select(
         (state) => state.externalController.isNotEmpty,

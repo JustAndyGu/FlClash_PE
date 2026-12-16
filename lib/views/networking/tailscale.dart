@@ -3,7 +3,6 @@ import 'package:fl_clash/core/controller.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/views/networking/common.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 List<Widget> buildTailscaleChildren({
@@ -45,7 +44,7 @@ List<Widget> buildTailscaleChildren({
       DecorationListItem(
         invalid: true,
         leading: Icon(
-          Symbols.health_and_safety,
+          Icons.health_and_safety,
           color: context.colorScheme.error,
         ),
         title: Text(appLocalizations.tailscaleHealthWarnings),
@@ -87,12 +86,12 @@ String _tailscaleNodeDisplayName(TailscaleNode node, String magicDnsSuffix) {
 
 IconData _nodeIcon(String os) {
   return switch (os.toLowerCase()) {
-    'android' => Symbols.android,
-    'chrome' => Symbols.laptop_chromebook,
-    'ios' || 'macos' || 'tvos' => Symbols.laptop_mac,
-    'linux' => Symbols.terminal,
-    'windows' => Symbols.desktop_windows,
-    _ => Symbols.device_unknown,
+    'android' => Icons.android,
+    'chrome' => Icons.laptop_chromebook,
+    'ios' || 'macos' || 'tvos' => Icons.laptop_mac,
+    'linux' => Icons.terminal,
+    'windows' => Icons.desktop_windows,
+    _ => Icons.device_unknown,
   };
 }
 
@@ -111,7 +110,7 @@ class _AccountItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
     return DecorationListItem(
-      leading: const Icon(Symbols.account_circle),
+      leading: const Icon(Icons.account_circle),
       title: Text(appLocalizations.account),
       subtitle: Text(
         tailnetName.isNotEmpty ? tailnetName : appLocalizations.signedIn,
@@ -126,7 +125,7 @@ class _AccountItem extends StatelessWidget {
                       height: 18,
                       child: CommonCircleLoading(),
                     )
-                  : const Icon(Symbols.logout),
+                  : const Icon(Icons.logout),
               label: Text(appLocalizations.signOut),
             ),
     );
@@ -176,7 +175,7 @@ class _TailscaleNodeItemState extends State<_TailscaleNodeItem> {
                 key: const ValueKey('idle'),
                 tooltip: context.appLocalizations.delayTest,
                 onPressed: onTap,
-                icon: const Icon(Symbols.bolt),
+                icon: const Icon(Icons.bolt),
               )
             : TextButton(
                 key: ValueKey(_latencyMs),

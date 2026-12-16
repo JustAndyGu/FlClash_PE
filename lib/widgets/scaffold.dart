@@ -1,7 +1,6 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/widgets/pop_scope.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
@@ -254,14 +253,14 @@ class CommonScaffoldState extends State<CommonScaffold> {
       return IconButton(
         tooltip: context.appLocalizations.close,
         onPressed: _popAppBarLayer,
-        icon: const Icon(Symbols.close),
+        icon: const Icon(Icons.close),
       );
     }
     if (_isSearch) {
       return IconButton(
         tooltip: context.appLocalizations.back,
         onPressed: _popAppBarLayer,
-        icon: const Icon(Symbols.arrow_back),
+        icon: const Icon(Icons.arrow_back),
       );
     }
     return backAction != null
@@ -318,10 +317,7 @@ class CommonScaffoldState extends State<CommonScaffold> {
     final button = IconButton(
       tooltip: context.appLocalizations.regexSearch,
       onPressed: () => _toggleRegexSearch(searchState),
-      icon: Icon(
-        Symbols.regular_expression,
-        fill: searchState.useRegex ? 1 : 0,
-      ),
+      icon: const Icon(Icons.code),
     );
     return searchState.useRegex
         ? IconButtonTheme(
@@ -337,12 +333,7 @@ class CommonScaffoldState extends State<CommonScaffold> {
   }
 
   Widget _buildTvFloatingActionButton() {
-    return FabFocusOutline(
-      child: IconTheme.merge(
-        data: const IconThemeData(fill: 1, opticalSize: 24),
-        child: widget.floatingActionButton!,
-      ),
-    );
+    return FabFocusOutline(child: widget.floatingActionButton!);
   }
 
   List<Widget> _buildActions(
@@ -356,7 +347,7 @@ class CommonScaffoldState extends State<CommonScaffold> {
           IconButton(
             tooltip: context.appLocalizations.clear,
             onPressed: _handleClearInput,
-            icon: const Icon(Symbols.close),
+            icon: const Icon(Icons.close),
           ),
         if (searchState?.onRegexChange != null)
           _buildRegexSearchButton(searchState!),
@@ -382,7 +373,7 @@ class CommonScaffoldState extends State<CommonScaffold> {
           onPressed: () {
             _updateSearchState((state) => state?.copyWith(query: ''));
           },
-          icon: const Icon(Symbols.search),
+          icon: const Icon(Icons.search),
         ),
       ...actions,
     ]);
@@ -521,10 +512,7 @@ class CommonScaffoldState extends State<CommonScaffold> {
           child: child!,
         );
       },
-      child: IconTheme.merge(
-        data: const IconThemeData(fill: 1, opticalSize: 24),
-        child: widget.floatingActionButton ?? const SizedBox.shrink(),
-      ),
+      child: widget.floatingActionButton ?? const SizedBox.shrink(),
     );
     return ScaffoldMessenger(
       key: _messengerKey,

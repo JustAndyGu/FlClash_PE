@@ -10,7 +10,6 @@ import 'package:fl_clash/views/dashboard/widgets/memory_info.dart';
 import 'package:fl_clash/widgets/inherited.dart';
 import 'package:fl_clash/widgets/donut_chart.dart';
 import 'package:fl_clash/widgets/dialog.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -60,7 +59,7 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.tap(find.byIcon(Symbols.info));
+    await tester.tap(find.byIcon(Icons.info));
     await tester.pumpAndSettle();
     expect(
       tester.getCenter(find.text('Clean up')).dx,
@@ -107,7 +106,7 @@ void main() {
           ),
         );
         await tester.pump();
-        await tester.tap(find.byIcon(Symbols.info));
+        await tester.tap(find.byIcon(Icons.info));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Clean up'));
         await tester.pump();
@@ -159,7 +158,7 @@ void main() {
           ),
         );
         await tester.pump();
-        await tester.tap(find.byIcon(Symbols.info));
+        await tester.tap(find.byIcon(Icons.info));
         await tester.pumpAndSettle();
         expect(find.byTooltip('Hide'), findsOneWidget);
         expect(
@@ -170,8 +169,8 @@ void main() {
           hasLength(1),
         );
 
-        await tester.ensureVisible(find.byIcon(Symbols.visibility));
-        await tester.tap(find.byIcon(Symbols.visibility));
+        await tester.ensureVisible(find.byIcon(Icons.visibility));
+        await tester.tap(find.byIcon(Icons.visibility));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 150));
         final hiding = _memoryChartPainter(tester);
@@ -222,8 +221,8 @@ void main() {
         expect(find.text('66.7%'), findsOneWidget);
         expect(find.text('0.0%'), findsNothing);
 
-        await tester.ensureVisible(find.byIcon(Symbols.visibility_off));
-        await tester.tap(find.byIcon(Symbols.visibility_off));
+        await tester.ensureVisible(find.byIcon(Icons.visibility_off));
+        await tester.tap(find.byIcon(Icons.visibility_off));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 150));
         final showing = _memoryChartPainter(tester);
@@ -283,7 +282,7 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.tap(find.byIcon(Symbols.info));
+    await tester.tap(find.byIcon(Icons.info));
     await tester.pumpAndSettle();
 
     final chart = tester.widget<DonutChart>(find.byType(DonutChart));

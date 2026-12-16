@@ -9,7 +9,6 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/clash_config.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 double get ruleItemHeight => max(
@@ -82,7 +81,7 @@ class RuleItem extends StatelessWidget {
             ),
           );
         },
-        icon: Icon(Symbols.info, size: 16.ap, color: context.colorScheme.error),
+        icon: Icon(Icons.info, size: 16.ap, color: context.colorScheme.error),
       ),
     );
   }

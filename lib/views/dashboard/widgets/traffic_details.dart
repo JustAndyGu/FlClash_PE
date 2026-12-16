@@ -5,7 +5,6 @@ import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 enum _TrafficDirection {
   both,
@@ -155,9 +154,9 @@ class _TrafficDetailsState extends ConsumerState<TrafficDetails>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(switch (direction) {
-                      _TrafficDirection.upload => Symbols.arrow_upward,
-                      _TrafficDirection.download => Symbols.arrow_downward,
-                      _TrafficDirection.both => Symbols.mobiledata_arrows,
+                      _TrafficDirection.upload => Icons.arrow_upward,
+                      _TrafficDirection.download => Icons.arrow_downward,
+                      _TrafficDirection.both => Icons.swap_vert,
                     }, size: 12),
                     const SizedBox(width: 2),
                     Text(
@@ -387,8 +386,8 @@ class _TrafficDetailsState extends ConsumerState<TrafficDetails>
                                 setState(() => _showDirect = !_showDirect),
                             icon: Icon(
                               _showDirect
-                                  ? Symbols.visibility
-                                  : Symbols.visibility_off,
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
                               size: 18,
                               color: colors.onSurfaceVariant,
                             ),

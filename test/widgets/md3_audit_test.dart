@@ -17,7 +17,6 @@ import 'package:fl_clash/views/theme.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/test_app.dart';
@@ -268,17 +267,17 @@ void main() {
                   ConnectedButtonGroupItem(
                     value: 'first',
                     label: 'First',
-                    icon: Symbols.auto_mode,
+                    icon: Icons.auto_mode,
                   ),
                   ConnectedButtonGroupItem(
                     value: 'second',
                     label: 'Second',
-                    icon: Symbols.light_mode,
+                    icon: Icons.light_mode,
                   ),
                   ConnectedButtonGroupItem(
                     value: 'third',
                     label: 'Third',
-                    icon: Symbols.dark_mode,
+                    icon: Icons.dark_mode,
                   ),
                 ],
                 selected: selected,
@@ -539,7 +538,7 @@ void main() {
             isExtended: false,
             child: CommonFloatingActionButton(
               onPressed: () {},
-              icon: const Icon(Symbols.add),
+              icon: const Icon(Icons.add),
               label: 'Add Item',
             ),
           ),

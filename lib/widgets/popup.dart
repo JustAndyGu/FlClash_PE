@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:fl_clash/common/common.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 typedef PopupAnchorResolver = Rect? Function();
@@ -667,7 +666,7 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
     Widget? arrow;
     if (item.subItems.isNotEmpty) {
       arrow = Icon(
-        Symbols.chevron_right,
+        Icons.chevron_right,
         size: _itemIconSize,
         color: foregroundColor,
       );
@@ -715,7 +714,7 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
               if (item.checked) ...[
                 const SizedBox(width: 8),
                 Icon(
-                  Symbols.check,
+                  Icons.check,
                   size: _itemIconSize,
                   color: foregroundColor,
                 ),

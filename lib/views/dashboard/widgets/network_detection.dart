@@ -3,7 +3,6 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -66,11 +65,11 @@ class NetworkDetection extends ConsumerWidget {
                   style: emojiTextStyle,
                 ),
               )
-            : Icon(Symbols.network_check, color: titleColor),
+            : Icon(Icons.network_check, color: titleColor),
         title: appLocalizations.networkDetection,
         actionIcon: networkDetection.isIpVisible
-            ? Symbols.visibility
-            : Symbols.visibility_off,
+            ? Icons.visibility
+            : Icons.visibility_off,
         actionTooltip: networkDetection.isIpVisible
             ? appLocalizations.hide
             : appLocalizations.show,

@@ -11,7 +11,6 @@ import 'package:fl_clash/widgets/donut_chart.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -41,7 +40,7 @@ void main() {
     when(() => core.getNodeTraffic()).thenAnswer((_) async => _sample);
     await _pumpCard(tester, core);
     verifyNever(() => core.getNodeTraffic());
-    await tester.tap(find.byIcon(Symbols.info));
+    await tester.tap(find.byIcon(Icons.info));
     await tester.pumpAndSettle();
     expect(_values(tester), [700, 200, 100]);
     expect(tester.widget<DonutChart>(_chart()).data, hasLength(8));
@@ -84,19 +83,19 @@ void main() {
         ],
       );
       await _pumpCard(tester, core);
-      await tester.tap(find.byIcon(Symbols.info));
+      await tester.tap(find.byIcon(Icons.info));
       await tester.pumpAndSettle();
       expect(_values(tester), [if (proxyValue > 0) proxyValue, 10]);
       expect(tester.widget<DonutChart>(_chart()).data.last.dashed, isTrue);
       expect(find.text('Direct'), findsOneWidget);
       expect(find.text('Other'), findsNothing);
-      await tester.tap(find.byIcon(Symbols.visibility));
+      await tester.tap(find.byIcon(Icons.visibility));
       await tester.pumpAndSettle();
       expect(_values(tester), [if (proxyValue > 0) proxyValue]);
       expect(find.text('Direct'), findsOneWidget);
       expect(find.textContaining('NaN'), findsNothing);
       if (proxyValue > 0) expect(find.text('100.0%'), findsOneWidget);
-      await tester.tap(find.byIcon(Symbols.visibility_off));
+      await tester.tap(find.byIcon(Icons.visibility_off));
       await tester.pumpAndSettle();
       expect(_values(tester), [if (proxyValue > 0) proxyValue, 10]);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -155,7 +154,7 @@ void main() {
       ],
     );
     await _pumpCard(tester, core);
-    await tester.tap(find.byIcon(Symbols.info));
+    await tester.tap(find.byIcon(Icons.info));
     await tester.pumpAndSettle();
     expect(_values(tester), [100]);
     expect(find.text('Other'), findsOneWidget);
@@ -169,7 +168,7 @@ void main() {
     final request = Completer<List<NodeTraffic>>();
     when(() => core.getNodeTraffic()).thenAnswer((_) => request.future);
     await _pumpCard(tester, core);
-    await tester.tap(find.byIcon(Symbols.info));
+    await tester.tap(find.byIcon(Icons.info));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(TrafficDetails), findsOneWidget);
@@ -195,7 +194,7 @@ void main() {
       return request.future;
     });
     await _pumpCard(tester, core);
-    await tester.tap(find.byIcon(Symbols.info));
+    await tester.tap(find.byIcon(Icons.info));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
@@ -235,7 +234,7 @@ void main() {
         ],
       );
       await _pumpCard(tester, core, width: width, textScale: 1.5);
-      await tester.tap(find.byIcon(Symbols.info));
+      await tester.tap(find.byIcon(Icons.info));
       await tester.pumpAndSettle();
       expect(_values(tester), hasLength(7));
       expect(find.text('Other'), findsOneWidget);

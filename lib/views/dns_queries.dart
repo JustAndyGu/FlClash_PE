@@ -8,7 +8,6 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
@@ -176,18 +175,18 @@ class _DnsQueriesViewState extends ConsumerState<DnsQueriesView> {
                     final isMobile = ref.read(isMobileViewProvider);
                     open(offset: Offset(0, isMobile ? 0 : 20));
                   },
-                  icon: const Icon(Symbols.more_vert),
+                  icon: const Icon(Icons.more_vert),
                 );
               },
               popupBuilder: (_) => CommonPopupMenu(
                 items: [
                   CommonPopupMenuItem(
-                    icon: Symbols.send,
+                    icon: Icons.send,
                     label: appLocalizations.queryDns,
                     onPressed: isConnected ? _showLookupDialog : null,
                   ),
                   CommonPopupMenuItem(
-                    icon: Symbols.mop,
+                    icon: Icons.cleaning_services,
                     label: appLocalizations.clearDnsCache,
                     onPressed: isConnected ? _clearDnsCache : null,
                   ),
@@ -225,8 +224,8 @@ class _DnsQueriesViewState extends ConsumerState<DnsQueriesView> {
             },
             child: FadeRotationScaleBox(
               child: autoScrollToEnd
-                  ? const Icon(Symbols.pause, key: ValueKey(true))
-                  : const Icon(Symbols.play_arrow, key: ValueKey(false)),
+                  ? const Icon(Icons.pause, key: ValueKey(true))
+                  : const Icon(Icons.play_arrow, key: ValueKey(false)),
             ),
           );
         },
@@ -451,7 +450,7 @@ class _DnsLookupDialogState extends State<DnsLookupDialog> {
                           setState(() => _type = type);
                         }
                       },
-                icon: const Icon(Symbols.arrow_drop_down),
+                icon: const Icon(Icons.arrow_drop_down),
                 iconAlignment: IconAlignment.end,
                 label: Text('${appLocalizations.recordType}: $_type'),
               ),
@@ -794,9 +793,9 @@ class _DnsDetailRow extends StatelessWidget {
                     Text(title),
                     if (onFilter != null)
                       Icon(
-                        Symbols.filter_alt,
+                        Icons.filter_alt,
                         size: 18,
-                        fill: filtered ? 1 : 0,
+                        color: filtered ? context.colorScheme.primary : null,
                       ),
                   ],
                 ),

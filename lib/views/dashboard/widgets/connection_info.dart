@@ -7,7 +7,6 @@ import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ConnectionInfo extends ConsumerStatefulWidget {
@@ -73,7 +72,7 @@ class _ConnectionInfoState extends ConsumerState<ConnectionInfo>
           radius: AppCorner.lg,
           onPressed: () {},
           info: Info(
-            iconData: Symbols.link,
+            iconData: Icons.link,
             label: appLocalizations.connectionInfo,
           ),
           child: Container(

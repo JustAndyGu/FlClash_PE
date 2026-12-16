@@ -10,7 +10,6 @@ import 'package:fl_clash/pages/editor.dart';
 import 'package:fl_clash/providers/action.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -263,8 +262,8 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
                 },
                 icon: Icon(
                   _obscureAgeSecretKey
-                      ? Symbols.visibility
-                      : Symbols.visibility_off,
+                      ? Icons.visibility
+                      : Icons.visibility_off,
                 ),
               ),
             ),
@@ -309,7 +308,7 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
                 order: const PrimaryFocusOrder(),
                 child: CommonFloatingActionButton(
                   onPressed: _handleConfirm,
-                  icon: const Icon(Symbols.save),
+                  icon: const Icon(Icons.save),
                   label: appLocalizations.save,
                 ),
               ),
@@ -460,12 +459,12 @@ class _ProfileFileItem extends StatelessWidget {
     final appLocalizations = context.appLocalizations;
     return [
       CommonPopupMenuItem(
-        icon: Symbols.edit,
+        icon: Icons.edit,
         label: appLocalizations.edit,
         onPressed: onEdit,
       ),
       CommonPopupMenuItem(
-        icon: Symbols.upload,
+        icon: Icons.upload,
         label: appLocalizations.upload,
         onPressed: onUpload,
       ),
@@ -498,7 +497,7 @@ class _ProfileFileItem extends StatelessWidget {
                           return IconButton(
                             tooltip: appLocalizations.more,
                             onPressed: open,
-                            icon: const Icon(Symbols.more_vert),
+                            icon: const Icon(Icons.more_vert),
                           );
                         },
                       ),

@@ -6,7 +6,6 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/common.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -93,8 +92,8 @@ class ProxiesTabViewState extends ConsumerState<ProxiesTabView>
           tooltip: context.appLocalizations.more,
           onPressed: _showMoreMenu,
           icon: isMobileView
-              ? const Icon(Symbols.expand_more)
-              : const Icon(Symbols.chevron_right),
+              ? const Icon(Icons.expand_more)
+              : const Icon(Icons.chevron_right),
         );
       },
     );
@@ -523,7 +522,7 @@ class _DelayTestButtonState extends State<DelayTestButton>
       child: CommonFloatingActionButton(
         onPressed: _healthcheck,
         label: appLocalizations.delayTest,
-        icon: const Icon(Symbols.network_ping),
+        icon: const Icon(Icons.network_ping),
       ),
     );
   }

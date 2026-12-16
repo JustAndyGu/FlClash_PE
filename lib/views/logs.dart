@@ -7,7 +7,6 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
@@ -99,7 +98,7 @@ class _LogsViewState extends ConsumerState<LogsView> {
         onPressed: () {
           _handleExport();
         },
-        icon: const Icon(Symbols.save),
+        icon: const Icon(Icons.save),
       ),
     ];
   }
@@ -199,8 +198,8 @@ class _LogsViewState extends ConsumerState<LogsView> {
             },
             child: FadeRotationScaleBox(
               child: autoScrollToEnd
-                  ? const Icon(Symbols.pause, key: ValueKey(true))
-                  : const Icon(Symbols.play_arrow, key: ValueKey(false)),
+                  ? const Icon(Icons.pause, key: ValueKey(true))
+                  : const Icon(Icons.play_arrow, key: ValueKey(false)),
             ),
           );
         },
@@ -278,7 +277,7 @@ class _LogFilterButton extends StatelessWidget {
     final l10n = context.appLocalizations;
     return [
       CommonPopupMenuItem(
-        icon: Symbols.source,
+        icon: Icons.source,
         label: l10n.source,
         subItems: [
           for (final source in LogSource.values)
@@ -291,7 +290,7 @@ class _LogFilterButton extends StatelessWidget {
         ],
       ),
       CommonPopupMenuItem(
-        icon: Symbols.flag,
+        icon: Icons.flag,
         label: l10n.level,
         subItems: [
           for (final level in LogLevel.values)
@@ -305,7 +304,7 @@ class _LogFilterButton extends StatelessWidget {
         ],
       ),
       CommonPopupMenuItem(
-        icon: Symbols.filter_alt_off,
+        icon: Icons.filter_alt_off,
         label: l10n.reset,
         onPressed: onClear,
       ),
@@ -321,7 +320,7 @@ class _LogFilterButton extends StatelessWidget {
             CommonPopupMenu(items: _buildItems(context, state)),
       ),
       targetBuilder: (open) {
-        const icon = Icon(Symbols.filter_alt);
+        const icon = Icon(Icons.filter_alt);
         void onPressed() => open(targetContext: context);
         return logsState.hasFilters
             ? IconButton.filledTonal(

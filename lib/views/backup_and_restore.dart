@@ -18,7 +18,6 @@ import 'package:fl_clash/widgets/list.dart';
 import 'package:fl_clash/widgets/loading.dart';
 import 'package:fl_clash/widgets/scaffold.dart';
 import 'package:fl_clash/widgets/text.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -325,7 +324,7 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore>
             items: [
               if (dav == null)
                 ListItem(
-                  leading: const Icon(Symbols.account_box),
+                  leading: const Icon(Icons.account_box),
                   title: Text(appLocalizations.noInfo),
                   subtitle: Text(appLocalizations.pleaseBindWebDAV),
                   trailing: FilledButton.tonal(
@@ -337,7 +336,7 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore>
                 )
               else ...[
                 ListItem(
-                  leading: const Icon(Symbols.account_box),
+                  leading: const Icon(Icons.account_box),
                   title: TooltipText(
                     text: Text(
                       dav.user.isEmpty ? dav.uri : dav.user,
@@ -945,7 +944,7 @@ class _DAVDirectoryBrowserDialogState extends State<DAVDirectoryBrowserDialog> {
           if (_directory != '/')
             ListItem(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              leading: const Icon(Symbols.arrow_upward),
+              leading: const Icon(Icons.arrow_upward),
               title: Text(appLocalizations.parentDirectory),
               onTap: _parent,
             ),
@@ -987,7 +986,7 @@ class _DAVDirectoryBrowserDialogState extends State<DAVDirectoryBrowserDialog> {
             for (final directory in _directories)
               ListItem(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                leading: const Icon(Symbols.folder),
+                leading: const Icon(Icons.folder),
                 title: Text(directory),
                 onTap: () =>
                     _load(DAVDirectory.normalize('$_directory/$directory')),
@@ -1234,7 +1233,7 @@ class _WebDAVFormDialogState extends ConsumerState<WebDAVFormDialog> {
                 minLines: 1,
                 textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
-                  prefixIcon: const Icon(Symbols.link),
+                  prefixIcon: const Icon(Icons.link),
                   labelText: appLocalizations.address,
                   helperText: appLocalizations.addressHelp,
                 ),
@@ -1252,7 +1251,7 @@ class _WebDAVFormDialogState extends ConsumerState<WebDAVFormDialog> {
                 ),
                 textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
-                  prefixIcon: const Icon(Symbols.account_circle),
+                  prefixIcon: const Icon(Icons.account_circle),
                   labelText: appLocalizations.account,
                 ),
               ),
@@ -1270,13 +1269,13 @@ class _WebDAVFormDialogState extends ConsumerState<WebDAVFormDialog> {
                       _submit();
                     },
                     decoration: InputDecoration(
-                      prefixIcon: const Icon(Symbols.password),
+                      prefixIcon: const Icon(Icons.password),
                       suffixIcon: IconButton(
                         tooltip: obscure
                             ? context.appLocalizations.showPassword
                             : context.appLocalizations.hidePassword,
                         icon: Icon(
-                          obscure ? Symbols.visibility : Symbols.visibility_off,
+                          obscure ? Icons.visibility : Icons.visibility_off,
                         ),
                         onPressed: () {
                           _obscureController.value = !obscure;

@@ -10,7 +10,6 @@ import 'package:fl_clash/widgets/dialog.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/test_app.dart';
@@ -75,14 +74,14 @@ void main() {
 
       final l10n = tester.element(find.byType(MemoryInfo)).appLocalizations;
       final cards = <({Type type, String title, IconData icon})>[
-        (type: MemoryInfo, title: l10n.memoryInfo, icon: Symbols.info),
+        (type: MemoryInfo, title: l10n.memoryInfo, icon: Icons.info),
         (
           type: NetworkDetection,
           title: l10n.networkDetection,
-          icon: Symbols.visibility,
+          icon: Icons.visibility,
         ),
-        (type: TrafficUsage, title: l10n.trafficUsage, icon: Symbols.info),
-        (type: IntranetIP, title: l10n.intranetIP, icon: Symbols.info),
+        (type: TrafficUsage, title: l10n.trafficUsage, icon: Icons.info),
+        (type: IntranetIP, title: l10n.intranetIP, icon: Icons.info),
       ];
 
       double? expectedEndOffset;

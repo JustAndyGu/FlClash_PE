@@ -1,7 +1,6 @@
 import 'package:fl_clash/features/connection/connection.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -147,10 +146,10 @@ void main() {
     expect(find.text('Proxy group'), findsOneWidget);
     expect(find.text('Network type'), findsOneWidget);
     expect(find.text('Rule'), findsOneWidget);
-    expect(find.byIcon(Symbols.apps), findsOneWidget);
-    expect(find.byIcon(Symbols.account_tree), findsOneWidget);
-    expect(find.byIcon(Symbols.hub), findsOneWidget);
-    expect(find.byIcon(Symbols.rule), findsOneWidget);
+    expect(find.byIcon(Icons.apps), findsOneWidget);
+    expect(find.byIcon(Icons.account_tree), findsOneWidget);
+    expect(find.byIcon(Icons.hub), findsOneWidget);
+    expect(find.byIcon(Icons.rule), findsOneWidget);
   });
 
   testWidgets('filter bar shows its empty state and removes a chip', (
@@ -177,11 +176,11 @@ void main() {
 
     expect(find.byType(CommonChip), findsOneWidget);
     expect(find.text('curl', findRichText: true), findsOneWidget);
-    expect(find.byIcon(Symbols.apps), findsOneWidget);
-    expect(find.byIcon(Symbols.close), findsNothing);
+    expect(find.byIcon(Icons.apps), findsOneWidget);
+    expect(find.byIcon(Icons.close), findsNothing);
     await tester.tap(find.text('curl', findRichText: true));
     await tester.pumpAndSettle();
-    expect(find.byIcon(Symbols.close), findsOneWidget);
+    expect(find.byIcon(Icons.close), findsOneWidget);
     await tester.tap(find.text('curl', findRichText: true));
     await tester.pumpAndSettle();
 
@@ -221,7 +220,7 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byIcon(Symbols.filter_alt));
+      await tester.tap(find.byIcon(Icons.filter_alt));
     }
 
     await pumpButton(visible: false, filter: const TrackerInfoFilter());
@@ -259,7 +258,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(Symbols.add));
+    await tester.tap(find.byIcon(Icons.add));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Process'));
     await tester.pumpAndSettle();
@@ -345,9 +344,9 @@ void main() {
       );
       final check = find.descendant(
         of: menu,
-        matching: find.byIcon(Symbols.check),
+        matching: find.byIcon(Icons.check),
       );
-      await tester.tap(find.byIcon(Symbols.add));
+      await tester.tap(find.byIcon(Icons.add));
       await tester.pumpAndSettle();
       await tester.tap(find.text(menuCase.menuLabel));
       await tester.pumpAndSettle();

@@ -8,7 +8,6 @@ import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/widgets/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -105,9 +104,9 @@ class _MemoryInfoState extends ConsumerState<MemoryInfo>
           onPressed: () {
             _core.requestGc();
           },
-          leading: Icon(Symbols.memory, color: titleColor),
+          leading: Icon(Icons.memory, color: titleColor),
           title: appLocalizations.memoryInfo,
-          actionIcon: Symbols.info,
+          actionIcon: Icons.info,
           actionTooltip: appLocalizations.details(appLocalizations.memoryInfo),
           onActionPressed: _showDetails,
           child: Container(
@@ -393,8 +392,8 @@ class _MemoryDetailsState extends State<_MemoryDetails> {
                                 ),
                                 icon: Icon(
                                   _showReleased
-                                      ? Symbols.visibility
-                                      : Symbols.visibility_off,
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
                                   size: 18,
                                   color: colors.onSurfaceVariant,
                                 ),
