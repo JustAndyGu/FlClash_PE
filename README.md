@@ -5,8 +5,7 @@
 PE, stands for **Personal Edition**.  
 Based on the upstream project, this fork focuses on personal tweaks and customizations.
 
-> update 261214: In the latest pre-release version, the upstream project has completely switched to its own Concord core. This fork will suspend the updates for a while and keep watching the progress later.
-Personally, I still prefer the more widely adopted and mature Clash.Meta core.
+> **Update 261214**: The latest pre-release has fully switched to the upstream project's own Concord core. This fork will pause updates while we keep an eye on how things develop. Personally, I still prefer the Clash.Meta core, as it's more widely used and has stood the test of time.
 
 ## Changes
 
