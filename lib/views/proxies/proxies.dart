@@ -72,9 +72,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
               },
             ),
             CommonPopupMenuItem(
-              icon: hideUnavailable
-                  ? Icons.filter_alt_off
-                  : Icons.filter_alt,
+              icon: hideUnavailable ? Icons.filter_alt_off : Icons.filter_alt,
               label: hideUnavailable
                   ? appLocalizations.showUnavailable
                   : appLocalizations.hideUnavailable,
@@ -87,9 +85,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
               },
             ),
             CommonPopupMenuItem(
-              icon: showHiddenGroups
-                  ? Icons.visibility_off
-                  : Icons.visibility,
+              icon: showHiddenGroups ? Icons.visibility_off : Icons.visibility,
               label: showHiddenGroups
                   ? appLocalizations.restoreHiddenGroups
                   : appLocalizations.showHiddenGroups,

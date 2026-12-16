@@ -121,10 +121,7 @@ void main() {
       matching: find.byType(ListItem),
     );
     await tester.tap(
-      find.descendant(
-        of: profileItem,
-        matching: find.byIcon(Icons.more_vert),
-      ),
+      find.descendant(of: profileItem, matching: find.byIcon(Icons.more_vert)),
     );
     await tester.pumpAndSettle();
 

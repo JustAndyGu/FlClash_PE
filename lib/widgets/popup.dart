@@ -713,11 +713,7 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
               ],
               if (item.checked) ...[
                 const SizedBox(width: 8),
-                Icon(
-                  Icons.check,
-                  size: _itemIconSize,
-                  color: foregroundColor,
-                ),
+                Icon(Icons.check, size: _itemIconSize, color: foregroundColor),
               ],
               if (arrow != null) ...[const SizedBox(width: 8), arrow],
             ],

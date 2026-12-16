@@ -230,10 +230,7 @@ void main() {
           trackerInfo: _tracker(
             chains: const ['Proxy A', 'Proxy B'],
           ).copyWith(uploadSpeed: 1024, downloadSpeed: 2048),
-          trailing: IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.close),
-          ),
+          trailing: IconButton(onPressed: () {}, icon: const Icon(Icons.close)),
         ),
       ),
     );

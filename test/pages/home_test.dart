@@ -659,10 +659,7 @@ void main() {
         if (!focusInRail() || focusNode == null) {
           return null;
         }
-        return [Icons.space_dashboard, Icons.article].reduce((
-          closest,
-          icon,
-        ) {
+        return [Icons.space_dashboard, Icons.article].reduce((closest, icon) {
           final closestDistance =
               (tester.getCenter(find.byIcon(closest)).dy -
                       focusNode.rect.center.dy)

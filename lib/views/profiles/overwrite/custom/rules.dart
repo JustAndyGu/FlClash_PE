@@ -354,11 +354,7 @@ class _AddOrEditRuleViewState extends ConsumerState<_AddOrEditRuleView> {
                         ),
                       );
                     },
-                    icon: Icon(
-                      Icons.info,
-                      size: 16.ap,
-                      color: foregroundColor,
-                    ),
+                    icon: Icon(Icons.info, size: 16.ap, color: foregroundColor),
                   ),
                 ),
               Flexible(

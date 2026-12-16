@@ -635,9 +635,7 @@ class _NetworkingViewState extends ConsumerState<NetworkingView>
                 ? appLocalizations.expand
                 : appLocalizations.collapse,
             onPressed: () => _toggleAll(proxies),
-            icon: Icon(
-              allCollapsed ? Icons.unfold_more : Icons.unfold_less,
-            ),
+            icon: Icon(allCollapsed ? Icons.unfold_more : Icons.unfold_less),
           ),
       ],
       body: _buildBody(context, proxies),

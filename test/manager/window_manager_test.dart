@@ -393,13 +393,6 @@ void main() {
       (widget) => widget is CaptionIcon && widget.glyph == glyph,
     );
 
-    Finder pinIcon() => find.byWidgetPredicate(
-      (widget) =>
-          widget is Icon &&
-          (widget.icon == Icons.push_pin ||
-              widget.icon == Icons.push_pin_outlined),
-    );
-
     String tooltipOf(WidgetTester tester, Finder icon) {
       return tester
           .widget<IconButton>(
@@ -412,7 +405,7 @@ void main() {
       await pumpActions(tester);
 
       expect(
-        tooltipOf(tester, pinIcon()),
+        tooltipOf(tester, find.byIcon(Icons.push_pin_outlined)),
         currentAppLocalizations.pinWindow,
       );
       expect(
@@ -441,7 +434,7 @@ void main() {
       await tester.pump();
 
       expect(
-        tooltipOf(tester, pinIcon()),
+        tooltipOf(tester, find.byIcon(Icons.push_pin)),
         currentAppLocalizations.unpinWindow,
       );
       expect(
@@ -471,7 +464,7 @@ void main() {
     testWidgets('each button reports its own press', (tester) async {
       await pumpActions(tester);
 
-      await tester.tap(pinIcon());
+      await tester.tap(find.byIcon(Icons.push_pin_outlined));
       await tester.tap(glyph(CaptionGlyph.minimize));
       await tester.tap(glyph(CaptionGlyph.maximize));
       await tester.tap(glyph(CaptionGlyph.close));
